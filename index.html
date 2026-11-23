@@ -796,11 +796,10 @@ if(!window.THREE){ fallback(); } else { try {
   // DIP-28 microcontroller with bent legs and engraved top
   { const r=rect(600,604,1150,711), g=new T.Group(), h=0.32, lift=0.12;
     const tcv=document.createElement('canvas'); tcv.width=1100; tcv.height=214; const t=tcv.getContext('2d');
-    t.fillStyle='#1b1b1d'; t.fillRect(0,0,1100,214);     t.beginPath(); t.arc(70,107,24,0,7); t.fillStyle='#111'; t.fill();
+    t.fillStyle='#1b1b1d'; t.fillRect(0,0,1100,214);
     const topTex=new T.CanvasTexture(tcv); topTex.encoding=T.sRGBEncoding;
     const topM=std({map:topTex, roughness:0.45});
     g.add(mesh(new T.BoxGeometry(r.w,r.h,h), [M.epoxy,M.epoxy,M.epoxy,M.epoxy,topM,M.epoxy], r.cx, r.cy, lift+h/2));
-    const notch=mesh(new T.CylinderGeometry(0.13,0.13,0.02,24,1,false,0,Math.PI), M.hole, r.ax+0.001, r.cy, lift+h+0.001); notch.rotation.x=Math.PI/2; notch.rotation.y=-Math.PI/2; g.add(notch);
     for(let i=0;i<14;i++){ const x=r.ax+0.18+i*(r.w-0.36)/13;
       [[r.ay+0.0,1],[r.by-0.0,-1]].forEach(([y,s])=>{
         g.add(mesh(new T.BoxGeometry(0.09,0.12,0.03), M.tin, x, y+s*0.06, lift+h*0.5));
