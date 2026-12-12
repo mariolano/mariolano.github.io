@@ -161,6 +161,15 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 .shot figcaption:has(.cap){display:block}.shot figcaption .cap{display:block;color:#444;font-family:Jost,system-ui,sans-serif;font-size:16px;font-weight:600;max-width:80ch;line-height:1.5;text-align:center;margin:0 auto}
 .shot.solo{max-width:440px;margin:26px auto 26px}
 .psec .gallery+p,.psec .solo+p{margin-top:8px}
+.done{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:13px;font-weight:500;letter-spacing:.03em;color:#14532d;background:#eefaf1;border:1px solid #b7e4c4;border-radius:999px;padding:3px 11px}
+.done i{width:7px;height:7px;border-radius:50%;background:#22a052}
+.feat .done{font-size:12px;padding:2px 10px}
+.bubbles li.more{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.feat img.tall{max-height:560px;padding:22px}
+.plogo{display:inline-block;margin:0 0 16px}.plogo img{display:block;height:44px;width:auto}
+.proto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center;max-width:880px;margin:22px auto 0}
+.shot.vid video{display:block;width:100%;height:auto;border:1px solid #dedede;border-radius:10px;background:#f4f4f4}
+@media(max-width:760px){.proto{grid-template-columns:minmax(0,1fr)}.proto .shot:first-child{max-width:420px}}
 .lb{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column}
 .lb.on{display:flex}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(3vw,14px);border-bottom:1px solid #e4e4e4}
@@ -230,13 +239,13 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
     </div>
   </a>
   <a class="feat" href="#project-myco">
-    <img src="img/myco-arch.png" alt="Sensor architecture: substrate temperature, humidity/air temperature and Hall-effect sensors through connectors and interfaces to the MCU" loading="lazy">
+    <img class="tall" src="img/myco-chamber.jpg" alt="Completed automated fermentation chamber with three trays, control panel and display" loading="lazy">
     <div class="in">
-      <span class="wip"><i></i>Ongoing development</span>
+      <span class="done"><i></i>Completed — Functional Prototype</span>
       <h3>Mycsology Foods — Automated Fermentation Chamber</h3>
-      <p class="meta">Generate Product Development Studio — Hardware · Electrical Engineering Member · 2026</p>
-      <p>Mycsology Foods develops nutrient-dense food ingredients through solid-state chickpea fermentation, a process that requires controlled temperature, humidity, and airflow over several days. Its current setup relies on manual monitoring and adjustments, while heat generated during fermentation can create uneven conditions between trays. Our team is developing an automated benchtop fermentation chamber that integrates environmental sensing, heating, cooling, motorized mixing, and a user interface to maintain more consistent conditions throughout the 48–72-hour incubation cycle.</p>
-      <ul class="bubbles sm"><li>Altium Designer</li><li>STM32</li><li>PCB Design</li><li>Schematic Capture</li><li>Component Selection</li><li>Sensor Subsystem Design</li><li>I²C</li><li>SPI</li><li>1-Wire</li><li>UART</li><li>SWD</li><li>Power Distribution</li><li>Hardware Bring-Up</li><li>DMM</li><li>Oscilloscope</li><li>ADC</li></ul>
+      <p class="meta">Generate Product Development Studio — Electrical Engineering Member · 2026</p>
+      <p>Mycsology Foods is a food biotechnology startup developing nutrient-dense ingredients through solid-state fermentation and a recipient of a 2025 NASA STTR Phase I award supporting food production research for future space missions. Through Generate Product Development Studio, our team developed an automated benchtop fermentation chamber integrating environmental sensing, heating, cooling, airflow control, and motorized mixing to maintain consistent conditions throughout the 48–72-hour fermentation cycle.</p>
+      <ul class="bubbles sm"><li>Altium Designer</li><li>STM32F405</li><li>Embedded Systems</li><li>PCB Design</li><li>PCB Layout</li><li>Schematic Capture</li><li>Component Selection</li><li>Sensor Subsystem Design</li><li>Mixed-Signal Circuits</li><li>Analog Circuit Design</li><li>Digital Circuit Design</li><li>Analog Signal Conditioning</li><li class="more">+25 more</li></ul>
       <span class="go">View project →</span>
     </div>
   </a>
@@ -301,8 +310,13 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 
 <section class="view" id="v-project-myco"><div class="wrap page"><article class="proj">
   <a class="back" href="#projects">← All projects</a>
-  <h2 class="ptitle">Mycsology Foods — Automated Fermentation Chamber <em>— Hardware Development in Progress</em></h2>
-  <p class="pmeta"><b>Generate Product Development Studio — Hardware</b><span>Electrical Engineering Member</span><span>2026</span><span class="wip"><i></i>Ongoing development</span></p>
+  <h2 class="ptitle">Mycsology Foods — Automated Fermentation Chamber</h2>
+  <p class="pmeta"><b>Generate Product Development Studio — Electrical Engineering Member</b><span>2026</span><span class="done"><i></i>Completed — Functional Prototype</span></p>
+
+  <section class="psec">
+    <a class="plogo" href="https://mycsology.com/" target="_blank" rel="noopener"><img src="img/myco-logo.png" width="700" height="175" alt="Mycsology Foods logo"></a>
+    <p><a href="https://mycsology.com/" target="_blank" rel="noopener">Mycsology Foods</a> is a food biotechnology startup developing nutrient-dense ingredients through solid-state fermentation and a recipient of a 2025 NASA STTR Phase I award supporting food production research for future space missions. Through Generate Product Development Studio, our team developed an automated benchtop fermentation chamber integrating environmental sensing, heating, cooling, airflow control, and motorized mixing to maintain consistent conditions throughout the 48–72-hour fermentation cycle.</p>
+  </section>
 
   <section class="psec">
     <figure class="shot wide"><button type="button" data-full="img/myco-arch.png" data-cap="Sensor Subsystem Block Diagram"><img src="img/myco-arch.png" width="2230" height="1070" alt="Sensor architecture: six 1-Wire substrate temperature sensors through connectors and a 1-Wire to I2C bridge; two I2C humidity/air temperature sensors through connectors and an 8-channel I2C multiplexer; an analog Hall-effect sensor through a connector and a voltage divider scaling the signal to 64% into the MCU ADC. Power: 3.3 V to temperature and humidity sensors, 5 V to the Hall-effect sensor." loading="lazy"></button>
@@ -316,22 +330,29 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
   </section>
 
   <section class="psec">
-    <p>Worked on the PCB layout in Altium Designer, handling component placement and routing for the STM32, motor drivers, heaters, fans, sensors, UI, USB-C, and microSD storage. This included routing the 24 V, 5 V, and 3.3 V power rails and the SWD and UART signals, and arranging connectors for wiring to the mechanical chamber.</p>
+    <p>Contributed to the schematic development and PCB layout of the STM32F405-based control board in Altium Designer, including component placement, signal routing, and 24 V, 5 V, and 3.3 V power distribution. The board integrates motor drivers, heater control circuitry, fans, sensors, user-interface peripherals, microSD storage, USB-C, and SWD/UART interfaces. Following assembly, I worked on hardware bring-up, electrical troubleshooting, sensor communication testing, peripheral validation, and wiring integration alongside the mechanical and firmware teams.</p>
     <div class="gallery">
-      <figure class="shot"><button type="button" data-full="img/myco-pcb.jpg" data-cap="Mycsology Foods Main PCB"><img src="img/myco-pcb.jpg" width="1280" height="1194" alt="3D render of the white fermentation chamber control PCB with STM32, stepper motor drivers, heater outputs, substrate sensor connectors, cooling, humidity and convection connectors, USB-C, microSD and SWD header" loading="lazy"></button>
-        <figcaption><b>Mycsology Foods Main PCB</b></figcaption></figure>
-      <figure class="shot"><button type="button" data-full="img/myco-photo2.jpg" data-cap="Mycsology Foods Main PCB — Assembled Hardware"><img src="img/myco-photo2.jpg" width="1080" height="1007" alt="Photo of the assembled white control PCB with its blue and green terminal blocks, STM32, motor drivers and connectors" loading="lazy"></button>
-        <figcaption><b>Mycsology Foods Main PCB — Assembled Hardware</b></figcaption></figure>
+      <figure class="shot"><button type="button" data-full="img/myco-render.jpg" data-cap="Main Control PCB — Altium 3D Rendering"><img src="img/myco-render.jpg" width="1170" height="1221" alt="Altium 3D rendering of the white STM32F405 main control PCB with heater outputs, stepper drivers, substrate sensor terminals, USB-C, microSD and SWD header" loading="lazy"></button>
+        <figcaption><b>Main Control PCB — Altium 3D Rendering</b></figcaption></figure>
+      <figure class="shot"><button type="button" data-full="img/myco-photo3.jpg" data-cap="Main Control PCB — Assembled Hardware"><img src="img/myco-photo3.jpg" width="1060" height="1106" alt="Photo of the assembled white main control PCB with its blue and green terminal blocks" loading="lazy"></button>
+        <figcaption><b>Main Control PCB — Assembled Hardware</b></figcaption></figure>
     </div>
   </section>
 
   <section class="psec">
-    <p><strong style="font-weight:600">Work in Progress:</strong> With the PCB assembled, current development focuses on board bring-up, firmware integration, and wiring the electronics into the physical fermentation chamber. This involves collaborating with the mechanical and firmware teams to verify sensor communication, actuator interfaces, and subsystem operation before full-system testing.</p>
+    <h3>Automated Fermentation Chamber — Final Prototype</h3>
+    <p>The completed prototype features a three-tray fermentation chamber with automated environmental monitoring, temperature regulation, motorized mixing, and an integrated user interface.</p>
+    <div class="proto">
+      <figure class="shot"><button type="button" data-full="img/myco-chamber.jpg" data-cap="Completed Fermentation Chamber"><img src="img/myco-chamber.jpg" width="1366" height="2048" alt="The completed fermentation chamber on a lab bench: glass door, three perforated trays, a 72:00 timer display, status LEDs, a selector knob and Mix and Incubate buttons" loading="lazy"></button>
+        <figcaption><b>Completed Fermentation Chamber</b></figcaption></figure>
+      <figure class="shot vid"><video controls muted playsinline preload="metadata" poster="img/myco-demo-poster.jpg" width="1280" height="814"><source src="img/myco-demo.mp4" type="video/mp4">Your browser can't play this video.</video>
+        <figcaption><b>Fermentation Chamber — CAD Design Animation</b></figcaption></figure>
+    </div>
   </section>
 
   <section class="psec">
     <ul class="bubbles">
-      <li>Altium Designer</li><li>STM32</li><li>PCB Design</li><li>Schematic Capture</li><li>Component Selection</li><li>Sensor Subsystem Design</li><li>I²C</li><li>SPI</li><li>1-Wire</li><li>UART</li><li>SWD</li><li>Power Distribution</li><li>Hardware Bring-Up</li><li>DMM</li><li>Oscilloscope</li><li>ADC</li>
+      <li>Altium Designer</li><li>STM32F405</li><li>Embedded Systems</li><li>PCB Design</li><li>PCB Layout</li><li>Schematic Capture</li><li>Component Selection</li><li>Sensor Subsystem Design</li><li>Mixed-Signal Circuits</li><li>Analog Circuit Design</li><li>Digital Circuit Design</li><li>Analog Signal Conditioning</li><li>ADC</li><li>Voltage Dividers</li><li>RC Filtering</li><li>Hall-Effect Sensing</li><li>Temperature and Humidity Sensing</li><li>I²C</li><li>I²C Multiplexing</li><li>1-Wire</li><li>SPI</li><li>UART</li><li>SWD</li><li>Power Distribution</li><li>Voltage Regulation</li><li>Motor Driver Interfaces</li><li>Heater Control Circuits</li><li>PWM</li><li>MicroSD Interfacing</li><li>Hardware Bring-Up</li><li>Electrical Troubleshooting</li><li>Peripheral Validation</li><li>System Integration</li><li>Cable Harness Assembly</li><li>Logic Analyzer</li><li>Oscilloscope</li><li>DMM</li>
     </ul>
   </section>
   <a class="back" href="#projects">← All projects</a>
