@@ -277,7 +277,7 @@ p{color:inherit}
 .hello .note{display:block;margin:0 0 12px}
 .pic::before{content:"";position:absolute;inset:10px -10px -10px 10px;border-radius:16px;background:var(--blue);filter:none;opacity:1;z-index:-1}
 .pic img{border:0;box-shadow:none;border-radius:14px}
-.stage{--sh:clamp(380px,min(calc(100svh - 250px),78vw),900px);height:var(--sh)}
+.stage{--sh:clamp(380px,min(calc(100svh - 250px),90vw),900px);height:var(--sh)}
 .hslot{position:absolute;z-index:3;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:9%;width:84px;height:104px}
 .hslot .mini{width:84px;height:104px}
 .tag{border:1px solid var(--cherry);color:var(--cherry);background:var(--oat);font-size:16px;letter-spacing:.04em;transition:opacity .5s,background-color .3s,color .3s}
@@ -431,7 +431,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
 .hello .note{font-family:Caveat,cursive!important;font-weight:600!important;font-size:30px;line-height:1;margin:0;white-space:nowrap}
 .hello{top:auto;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:calc(9% + 110px);transform:rotate(-4deg);transform-origin:left bottom}
 @media(max-width:600px){
-  .stage{--sh:clamp(330px,98vw,470px)}
+  .stage{--sh:clamp(330px,98vw,600px)}
   .stage canvas{top:0;height:100%}
   .stage .fallback{inset:10% 8% 16% 8%}
   .hello{left:12px;top:auto;bottom:calc(3% + 80px)}
@@ -460,6 +460,12 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
 .pmeta{font-weight:700!important;font-size:14px;color:var(--text)}
 .pmeta *{font-weight:700!important}
 .pmeta .wip,.pmeta .done{font-weight:400!important}
+
+/* greeting pops in when the Main menu opens (under 1 s) */
+.hello .note{display:inline-block;opacity:0;transform:scale(.6) translateY(10px)}
+.hello.say .note{animation:sayhi .55s .3s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes sayhi{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hello .note{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1090,8 +1096,9 @@ function route(){
   views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on', v===active));
   document.querySelectorAll('nav a').forEach(a=>{ if(a.getAttribute('href')==='#'+navOf(active)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0,0);
-  placeMini(active==='home', firstRect);
   if(active==='home' && window.__boardResize) window.__boardResize();
+  placeMini(active==='home', firstRect);
+  if(active==='home'){ const hl=document.querySelector('.hello'); hl.classList.remove('say'); void hl.offsetWidth; hl.classList.add('say'); }
   const cv=document.querySelector('.cardvid');
   if(cv){ if(active==='projects' && !reduceMotion){ const p=cv.play(); if(p&&p.catch) p.catch(()=>{}); } else cv.pause(); }
   requestAnimationFrame(()=>{ tlUpdate(); plxUpdate(); });
@@ -1369,8 +1376,35 @@ if(!window.THREE){ fallback(); } else { try {
     renderer.setSize(w,h,false); cam.aspect = w/h;
     const fitH = 11.8, fitW = 14.4, t = Math.tan(T.MathUtils.degToRad(cam.fov/2));
     const dist=Math.max(fitH/(2*t), fitW/(2*t*cam.aspect)); cam.position.set(0,0,dist); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); scene.fog.near=dist+5; scene.fog.far=dist+24;
+    placeCompanion(w,h,cvs.offsetTop);
+  }
+  // keep Mini Maria and her greeting beside the board, never on top of it
+  function placeCompanion(w,h,top){
+    const slot=document.getElementById('slot-home'), hello=stage.querySelector('.hello'); if(!slot||!hello) return;
+    scene.updateMatrixWorld(true);
+    const v=new T.Vector3(); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    for(const x of [-6.55,5.4]) for(const y of [-4.2,4.15]) for(const z of [0,0.9]){
+      v.set(x,y,z); tilt.localToWorld(v); v.project(cam);
+      const px=(v.x*.5+.5)*w, py=(-v.y*.5+.5)*h+top; x0=Math.min(x0,px); x1=Math.max(x1,px); y0=Math.min(y0,py); y1=Math.max(y1,py); }
+    const SH=stage.clientHeight, mw=slot.offsetWidth, mh=slot.offsetHeight, gw=hello.offsetWidth, gh=hello.offsetHeight, pad=12;
+    const left=x0, below=SH-y1;
+    slot.style.left=slot.style.bottom=hello.style.left=hello.style.bottom='';
+    if(left >= Math.max(mw,gw*0.9)+pad*2){            // room in the left margin: stand beside the board's lower-left corner
+      const mx=Math.max(pad, left-pad-mw), mb=Math.max(8, SH-y1);
+      slot.style.left=mx+'px'; slot.style.bottom=mb+'px';
+      hello.style.left=Math.max(pad, left-pad-gw)+'px'; hello.style.bottom=(mb+mh+6)+'px';
+    } else if(below >= mh*0.75){                        // otherwise sit just below the board, greeting beside her
+      const mb=Math.max(4, below-mh-6), mx=Math.max(pad, x0);
+      slot.style.left=mx+'px'; slot.style.bottom=mb+'px';
+      hello.style.left=(mx+mw+6)+'px'; hello.style.bottom=(mb+mh*0.38)+'px';
+    } else if(left >= mw+pad){                           // narrow margin: Mini Maria beside, greeting below her
+      const mb=Math.max(8, SH-y1);
+      slot.style.left=Math.max(4,left-pad-mw)+'px'; slot.style.bottom=mb+'px';
+      hello.style.left='8px'; hello.style.bottom=Math.max(2,mb-gh-2)+'px';
+    }
   }
   window.__boardResize = resize;
+  addEventListener('load',()=>resize());
   const ro = new ResizeObserver(resize); ro.observe(renderer.domElement); resize();
 
   // interaction
