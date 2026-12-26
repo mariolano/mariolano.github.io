@@ -623,6 +623,33 @@ h3{font-size:24px}.feat h3{font-size:20px}.psec h3{font-size:27px}.ptitle{font-s
 
 h1,h2,h3,.ptitle,.where{overflow-wrap:break-word}
 @media(max-width:360px){.tl h3{font-size:19px;overflow-wrap:anywhere}}
+
+/* card colours per project, using the diagrams' exact tones so each image blends into its card */
+.feat{--card:#4D0E12;--ink2:var(--oat)}
+.feat:nth-of-type(1){--card:#4D0E12;--ink2:#E4D8C2}
+.feat:nth-of-type(2){--card:#E4D8C2;--ink2:#4D0E12}
+.feat:nth-of-type(3){--card:#A5BCD6;--ink2:#4D0E12}
+.feat:nth-of-type(4){--card:#4D0E12;--ink2:#E4D8C2}
+.feat,.feat:nth-of-type(even){background:var(--card)!important;color:var(--ink2)!important}
+.feat h3,.feat .go,.feat:nth-of-type(even) h3,.feat:nth-of-type(even) .go,.feat .meta,.feat:nth-of-type(even) .meta{color:var(--ink2)!important}
+.feat .in p{color:var(--ink2)}
+.feat .bubbles li,.feat:nth-of-type(even) .bubbles li{background:var(--ink2)!important;color:var(--card)!important}
+.feat .bubbles li.more,.feat:nth-of-type(even) .bubbles li.more{background:transparent!important;color:var(--ink2)!important;border-color:var(--ink2)!important}
+.feat:nth-of-type(2){box-shadow:inset 0 0 0 1px rgb(77 14 18 / .18)}
+.feat .wip,.feat .done{background:var(--ink2)!important;color:var(--card)!important}
+.fmedia>img{background:transparent!important}
+/* image centred in its half of the card, top to bottom */
+.fmedia{justify-content:center!important;align-items:center}
+.fmedia>.wip,.fmedia>.done{align-self:flex-start}
+
+/* timeline: line and circles share one centre line */
+.tl{--tlx:201px}
+.tl::before{left:var(--tlx)!important;border-left:0!important;width:2px;background:rgb(228 216 194 / .9);transform:translateX(-50%)}
+.tl-fill{left:var(--tlx)!important;width:2px;transform:translateX(-50%) scaleY(var(--p,0))!important}
+.tl>li::after{left:var(--tlx)!important;width:16px!important;height:16px!important;top:5px;transform:translateX(-50%)}
+@media(max-width:600px){.tl{--tlx:8px}}
+/* status pill no longer pushes the image off centre */
+.fmedia:has(> .wip)::after,.fmedia:has(> .done)::after{content:"";display:block;height:26px;flex:none}
 </style>
 </head>
 <body>
