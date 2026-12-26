@@ -1162,7 +1162,7 @@ if(!window.THREE){ fallback(); } else { try {
   const TOP = 0.16;
 
   // ---- PCB texture: solder mask, copper, pads, silkscreen ----
-  const PS = 2, cv = document.createElement('canvas'); cv.width = 1308*PS; cv.height = 977*PS;
+  const PS = (renderer.capabilities.maxTextureSize>=8192 && innerWidth>700) ? 3 : 2, cv = document.createElement('canvas'); cv.width = 1308*PS; cv.height = 977*PS;
   const c = cv.getContext('2d'); c.scale(PS,PS);
   const holes = [[365,128],[330,858],[1170,795],[1163,368]];
   function paintPCB(){
@@ -1177,20 +1177,21 @@ if(!window.THREE){ fallback(); } else { try {
   // silkscreen
   c.strokeStyle='#4B0B0C'; c.fillStyle='#4B0B0C'; c.lineWidth=3;
   // thicken every silkscreen letter with a matching outline
-  const _ft=c.fillText.bind(c); c.fillText=(s,x,y)=>{ const lw=c.lineWidth; c.lineWidth=1.6; c.strokeText(s,x,y); c.lineWidth=lw; _ft(s,x,y); };
+  const _ft=c.fillText.bind(c); c.fillText=(s,x,y)=>{ const lw=c.lineWidth; c.lineWidth=1.1; c.strokeText(s,x,y); c.lineWidth=lw; _ft(s,x,y); };
   c.strokeRect(592,575,566,165); c.beginPath(); c.arc(592,657,14,-Math.PI/2,Math.PI/2); c.stroke();
   [[395,770],[515,770]].forEach(([x,y])=>{ c.beginPath(); c.arc(x,y,46,0,7); c.stroke(); c.fillRect(x-46,y+36,92,6); });
   c.strokeRect(380,515,160,60); c.strokeRect(195,85,115,105); c.strokeRect(1095,428,100,102); c.strokeRect(400,148,105,78); c.strokeRect(415,245,90,90);
-  c.font='700 27px "Instrument Serif",Georgia,serif'; c.textAlign='center'; c.textBaseline='middle';
+  c.font='700 31px "Instrument Serif",Georgia,serif'; c.textAlign='center'; c.textBaseline='middle';
   const vtext=(t,x,y)=>{ c.save(); c.translate(x,y); c.rotate(-Math.PI/2); c.fillText(t,0,0); c.restore(); };
   ['SCL','SDA','AREF','GND','13','12','~11','~10','~9','8'].forEach((t,i)=>vtext(t,455+i*41.7,175));
   ['7','~6','~5','4','~3','2','TX 1','RX 0'].forEach((t,i)=>vtext(t,893+i*37.7,175));
   ['','IOREF','RESET','3V3','5V','GND','GND','VIN'].forEach((t,i)=>vtext(t,540+i*41.5,815));
   ['A0','A1','A2','A3','A4','A5'].forEach((t,i)=>vtext(t,918+i*45,815));
-  c.font='700 34px "Instrument Serif",Georgia,serif'; c.fillText('ON',1100,362);
+  c.font='700 38px "Instrument Serif",Georgia,serif'; c.fillText('ON',1100,362);
   c.textAlign='left';
-  c.font='700 38px "Instrument Serif",Georgia,serif'; c.letterSpacing='4px'; c.fillText('MARIA OLANO ARRUNATEGUI',624,282); c.letterSpacing='0px';
-  c.font='700 30px "Instrument Serif",Georgia,serif'; c.fillText('Computer Engineering',626,318); c.fillText('Hardware & Embedded Systems',626,350);
+  const fitText=(s,x,y,maxW)=>{ const w=c.measureText(s).width; if(w<=maxW){ c.fillText(s,x,y); return; } c.save(); c.translate(x,y); c.scale(maxW/w,1); c.fillText(s,0,0); c.restore(); };
+  c.font='700 39px "Instrument Serif",Georgia,serif'; c.letterSpacing='4px'; fitText('MARIA OLANO ARRUNATEGUI',624,282,540); c.letterSpacing='0px';
+  c.font='700 33px "Instrument Serif",Georgia,serif'; fitText('Computer Engineering',626,322,420); fitText('Hardware & Embedded Systems',626,358,420);
   // mounting-hole copper rings
   holes.forEach(([x,y])=>{ c.fillStyle='#8FA6C6'; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); });
   delete c.fillText;
@@ -1203,7 +1204,7 @@ if(!window.THREE){ fallback(); } else { try {
   holes.forEach(([x,y])=>{ const [a,b]=P(x,y); const h=new T.Path(); h.absarc(a,b,0.17,0,Math.PI*2,true); shape.holes.push(h); });
   const pcbGeo = new T.ExtrudeGeometry(shape,{depth:TOP, bevelEnabled:false, curveSegments:32});
   { const pos=pcbGeo.attributes.position, uv=pcbGeo.attributes.uv; for(let i=0;i<pos.count;i++){ const px=pos.getX(i)/K+CX, py=-pos.getY(i)/K+CY; uv.setXY(i, px/1308, 1-py/977); } }
-  const pcbTex = new T.CanvasTexture(cv); pcbTex.encoding=T.sRGBEncoding;
+  const pcbTex = new T.CanvasTexture(cv); pcbTex.encoding=T.sRGBEncoding; pcbTex.minFilter=T.LinearMipmapLinearFilter; pcbTex.magFilter=T.LinearFilter; pcbTex.generateMipmaps=true;
   if(document.fonts && document.fonts.load) document.fonts.load('30px "Instrument Serif"').then(()=>{ c.setTransform(PS,0,0,PS,0,0); paintPCB(); pcbTex.needsUpdate=true; }).catch(()=>{}); pcbTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const pcbMat = std({map:pcbTex, roughness:0.42, metalness:0.05});
   const pcb = new T.Mesh(pcbGeo, [pcbMat, M.fr4]); pcb.castShadow=pcb.receiveShadow=true; board.add(pcb);
