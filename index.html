@@ -484,6 +484,11 @@ header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter
 .fmedia>.cardvid{flex:1;height:auto!important}
 .fmedia>.wip,.fmedia>.done{flex:none}
 @media(max-width:760px){.fmedia{padding:14px 14px 0}}
+
+/* thicken the single-weight serif slightly so small text never looks spindly */
+body{-webkit-text-stroke:.35px currentColor}
+nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.wip,.done,.links span,.kgroup h4,footer,.shot figcaption,.proto3 figcaption,.tag{-webkit-text-stroke:.5px currentColor}
+.hello .note,canvas{-webkit-text-stroke:0}
 </style>
 </head>
 <body>
