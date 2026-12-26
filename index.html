@@ -580,6 +580,49 @@ h3{font-size:24px}.feat h3{font-size:20px}.psec h3{font-size:27px}.ptitle{font-s
 .headline .tw-typed,.headline .tw-ghost{font-family:var(--display)!important;font-weight:400!important}
 /* big name: "Maria Olano" on top, "Arrunategui" centered underneath */
 .name>.w:nth-of-type(3){flex-basis:100%;text-align:center}
+
+/* card colours: BCM cherry, Mycsology blue, alternating from there */
+.feat{background:var(--cherry)!important;color:var(--oat)}
+.feat h3,.feat .go{color:var(--oat)!important}
+.feat .meta{color:rgb(228 216 194 / .8)!important}
+.feat .bubbles li{background:var(--oat)!important;color:var(--cherry)!important}
+.feat .bubbles li.more{background:transparent!important;color:var(--oat)!important;border-color:var(--oat)!important}
+.feat .wip,.feat .done{background:var(--oat)!important;color:var(--cherry)!important}
+.feat:nth-of-type(even){background:var(--blue)!important;color:var(--cherry)}
+.feat:nth-of-type(even) h3,.feat:nth-of-type(even) .go{color:var(--cherry)!important}
+.feat:nth-of-type(even) .meta{color:var(--cherry)!important}
+.feat:nth-of-type(even) .bubbles li{background:var(--cherry)!important;color:var(--oat)!important}
+.feat:nth-of-type(even) .bubbles li.more{background:transparent!important;color:var(--cherry)!important;border-color:var(--cherry)!important}
+.feat:nth-of-type(even) .wip,.feat:nth-of-type(even) .done{background:var(--oat)!important;color:var(--cherry)!important}
+/* image sits at the top of the card instead of floating in the middle */
+.fmedia{justify-content:flex-start}
+
+/* phone polish */
+@media(max-width:600px){
+  nav{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:0 6px!important;width:100%}
+  nav a{font-size:clamp(9px,2.55vw,11.5px)!important;letter-spacing:.03em!important;white-space:nowrap}
+  .lname{font-size:clamp(12px,3.9vw,16px)!important}
+  .headline{white-space:normal!important;width:auto!important;max-width:100%!important;left:auto!important;translate:none!important;margin-left:auto!important;margin-right:auto!important;font-size:clamp(24px,7.4vw,32px)!important;line-height:1.18;text-wrap:balance}
+  .instr{font-size:clamp(9px,2.6vw,11px)!important}
+  .tagline{padding:4px 0 30px}
+  .name{font-size:clamp(36px,11.5vw,54px)!important;line-height:1}
+  .intro .lede{font-size:18px}
+  .page{padding-block:28px 44px}
+  .head{padding-bottom:12px;margin-bottom:22px}
+  .feat .in p:not(.meta){font-size:15.5px}
+  .fmedia{padding:12px 12px 0!important}
+}
+
+/* tablets and small laptops: stack project cards so diagrams stay large and text has room */
+@media(max-width:900px){
+  .feat{grid-template-columns:minmax(0,1fr)!important}
+  .fmedia{padding:16px 16px 0!important}
+  .feat .in{padding:18px 20px 22px}
+  .feat .cardvid{aspect-ratio:16/10;height:auto!important;min-height:0}
+}
+
+h1,h2,h3,.ptitle,.where{overflow-wrap:break-word}
+@media(max-width:360px){.tl h3{font-size:19px;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
