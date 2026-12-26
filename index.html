@@ -23,11 +23,11 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdro
 .logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:23px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo .me{width:54px;height:54px;flex:none;margin:-12px 0 -12px -6px;overflow:visible}
 .logo .me *{vector-effect:non-scaling-stroke}
-.logo .me .hand{transform-box:view-box;transform-origin:52px 51px;animation:mewave 4.5s cubic-bezier(.45,0,.55,1) infinite}
-.logo:hover .me .hand{animation-duration:.9s}
-@keyframes mewave{0%,60%,100%{transform:rotate(0)}67%,81%{transform:rotate(-12deg)}74%,88%{transform:rotate(10deg)}}
+.logo .me .eye{transform-box:fill-box;transform-origin:center}
+.logo .me.blink .eye{animation:meblink .28s ease-in-out}
+@keyframes meblink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.1)}}
 @media(max-width:600px){.logo .me{width:44px;height:44px;margin:-10px 0 -10px -4px}}
-@media(prefers-reduced-motion:reduce){.logo .me .hand{animation:none}}
+
 @keyframes blink{0%,60%{opacity:1}70%,90%{opacity:.15}}
 nav{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:2px;background:var(--line);border:2px solid var(--line);border-radius:4px;overflow:hidden}
 nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;white-space:nowrap;font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;text-decoration:none;font-weight:500;background:#fff;justify-content:center;transition:background .2s,color .2s}
@@ -219,10 +219,9 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 <rect x="20.5" y="31" width="8.6" height="6.4" rx="1.4"/>
 <rect x="32.9" y="31" width="8.6" height="6.4" rx="1.4"/>
 <path d="M29.1 33.4 C30.4 32.7 31.6 32.7 32.9 33.4 M20.5 33 L18.4 32.4 M41.5 33 L43.6 32.4"/>
-<ellipse cx="25" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
-<ellipse cx="37" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
+<ellipse class="eye" cx="25" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
+<ellipse class="eye" cx="37" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
 <path d="M29.2 42.2 C30.4 43.3 31.6 43.3 32.8 42.2"/>
-<g class="hand"><path d="M50.4 50.6 C51 47.5 51.6 45.2 52.4 42.8 M53.8 51.2 C54.4 48.2 55.2 45.6 56 43.2"/><path d="M52.4 42.8 C50.6 41.6 49.8 39.6 50.6 38.2 C51.2 37.2 52 37.4 52.5 38.2 C52.2 35.6 53.2 32.6 55.6 32.4 C58.2 32.2 59.4 35 58.8 38 C58.4 40.6 57.4 42.4 56 43.2 Z" fill="#fff"/><path d="M54.6 33.2 C54.9 34.4 55 35.4 54.9 36.4 M56.8 33 C57 34.2 57 35.2 56.8 36.2"/></g>
 </svg>Maria Olano Arrunategui</a>
   <nav aria-label="Main menu" id="menu">
     <a href="#home">Main menu</a>
@@ -602,6 +601,14 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 document.getElementById('tl').innerHTML = jobs.map(j=>`<li><div class="when">${esc(j.when)}</div><div><h3>${esc(j.role)}</h3><p class="where">${j.url?`<a href="${j.url}" target="_blank" rel="noopener">${esc(j.org)}</a>`:`<b>${esc(j.org)}</b>`}${j.loc?` · ${esc(j.loc)}`:''}${j.sub?`<br>${esc(j.sub)}`:''}</p>${j.paras.map(p=>`<p>${esc(p)}</p>`).join('')}<ul class="bubbles sm">${j.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('');
 
 
+/* ---------- mini-me blinks on hover ---------- */
+{
+  const me=document.querySelector('.logo .me');
+  if(me){
+    me.addEventListener('pointerenter',()=>{ me.classList.remove('blink'); void me.getBoundingClientRect(); me.classList.add('blink'); });
+    me.addEventListener('animationend',()=>me.classList.remove('blink'));
+  }
+}
 /* ---------- cursor effect ---------- */
 {
   const fx=document.getElementById('fx');
