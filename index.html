@@ -1278,7 +1278,7 @@ if(!window.THREE){ fallback(); } else { try {
   // ---- PCB texture: solder mask, copper, pads, silkscreen ----
   const PS = (renderer.capabilities.maxTextureSize>=8192 && innerWidth>700) ? 3 : 2, cv = document.createElement('canvas'); cv.width = 1308*PS; cv.height = 977*PS;
   const c = cv.getContext('2d'); c.scale(PS,PS);
-  const holes = [[365,128],[330,858],[1170,795],[1163,368]];
+  const holes = [[365,128],[330,858],[1192,770],[1163,368]];
   function paintPCB(){
   c.fillStyle = '#E4D8C2'; c.fillRect(0,0,1308,977);
   for(let i=0;i<9000;i++){ c.fillStyle = `rgba(75,11,12,${Math.random()*0.035})`; c.fillRect(Math.random()*1308, Math.random()*977, 2, 2); }
@@ -1296,11 +1296,14 @@ if(!window.THREE){ fallback(); } else { try {
   [[395,770],[515,770]].forEach(([x,y])=>{ c.beginPath(); c.arc(x,y,46,0,7); c.stroke(); c.fillRect(x-46,y+36,92,6); });
   c.strokeRect(380,515,160,60); c.strokeRect(195,85,115,105); c.strokeRect(1095,428,100,102); c.strokeRect(400,148,105,78); c.strokeRect(415,245,90,90);
   c.font='700 31px "Gelasio",Georgia,serif'; c.textAlign='center'; c.textBaseline='middle';
-  const vtext=(t,x,y)=>{ c.save(); c.translate(x,y); c.rotate(-Math.PI/2); c.fillText(t,0,0); c.restore(); };
-  ['SCL','SDA','AREF','GND','13','12','~11','~10','~9','8'].forEach((t,i)=>vtext(t,455+i*41.7,175));
-  ['7','~6','~5','4','~3','2','TX 1','RX 0'].forEach((t,i)=>vtext(t,893+i*37.7,175));
-  ['','IOREF','RESET','3V3','5V','GND','GND','VIN'].forEach((t,i)=>vtext(t,540+i*41.5,815));
-  ['A0','A1','A2','A3','A4','A5'].forEach((t,i)=>vtext(t,918+i*45,815));
+  // pin labels: top row hangs from just under the top headers, bottom row stands on just above the bottom headers
+  const vtext=(t,x,y,align)=>{ c.save(); c.translate(x,y); c.rotate(-Math.PI/2); c.textAlign=align; c.fillText(t,0,0); c.restore(); };
+  c.font='700 27px "Gelasio",Georgia,serif';
+  ['AREF','GND','13','12','~11','~10','~9','8'].forEach((t,i)=>vtext(t,455.85+(i+2)*41.7,142,'right'));
+  ['7','~6','~5','4','~3','2','TX 1','RX 0'].forEach((t,i)=>vtext(t,892.9+i*37.75,142,'right'));
+  ['IOREF','RESET','3V3','5V','GND','GND','VIN'].forEach((t,i)=>vtext(t,540.75+(i+1)*41.5,852,'left'));
+  ['A0','A1','A2','A3','A4','A5'].forEach((t,i)=>vtext(t,917.75+i*45.5,852,'left'));
+  c.textAlign='center';
   c.font='700 38px "Gelasio",Georgia,serif'; c.fillText('ON',1100,362);
   c.textAlign='left';
   const fitText=(s,x,y,maxW)=>{ const w=c.measureText(s).width; if(w<=maxW){ c.fillText(s,x,y); return; } c.save(); c.translate(x,y); c.scale(maxW/w,1); c.fillText(s,0,0); c.restore(); };
