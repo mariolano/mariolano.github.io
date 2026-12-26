@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maria Olano Arrunategui</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a maker's notebook — confident, hand-inked, playful but tidy.
    IDEA: the site behaves like the user's own drawn circuit board; tabs are header pins.
@@ -534,6 +534,22 @@ body{font-size:17.5px}
   body{font-size:16.5px}.lede{font-size:18.5px}
   h3{font-size:22px}
   .avail{font-size:clamp(9.5px,2.7vw,11.5px);letter-spacing:.06em;padding:7px 12px}
+}
+
+/* titles and large display text in Instrument Serif; body text stays Gelasio */
+:root{--display:"Instrument Serif",Georgia,serif}
+h1,h2,h3,.name,.ptitle,.headline,.kit-title,.head h2.hand,.lb-bar span{font-family:var(--display)!important;font-weight:400!important}
+h2,.head h2.hand{letter-spacing:.06em;font-size:clamp(48px,7vw,92px)}
+.name{letter-spacing:.05em;font-size:clamp(40px,8.4vw,112px)}
+.headline{font-size:clamp(14px,4.1vw,52px)}
+.ptitle{font-size:clamp(40px,5.6vw,70px)}
+h3{font-size:30px}.feat h3{font-size:24px}.psec h3{font-size:34px}.kit-title{font-size:42px}
+@media(max-width:600px){
+  .name{font-size:clamp(38px,12vw,56px)}
+  h2,.head h2.hand{font-size:clamp(40px,12vw,58px)}
+  .headline{font-size:4.2vw}
+  .ptitle{font-size:clamp(34px,10vw,46px)}
+  h3{font-size:26px}.feat h3{font-size:22px}.psec h3{font-size:28px}.kit-title{font-size:32px}
 }
 </style>
 </head>
@@ -1308,7 +1324,7 @@ if(!window.THREE){ fallback(); } else { try {
   c.textAlign='left';
   const fitText=(s,x,y,maxW)=>{ const w=c.measureText(s).width; if(w<=maxW){ c.fillText(s,x,y); return; } c.save(); c.translate(x,y); c.scale(maxW/w,1); c.fillText(s,0,0); c.restore(); };
   c.font='700 39px "Gelasio",Georgia,serif'; c.letterSpacing='4px'; fitText('MARIA OLANO ARRUNATEGUI',624,282,540); c.letterSpacing='0px';
-  c.font='700 33px "Gelasio",Georgia,serif'; fitText('Computer Engineering',626,322,420); fitText('Hardware & Embedded Systems',626,358,420);
+  c.font='700 28px "Gelasio",Georgia,serif'; fitText('Computer Engineering',626,320,370); fitText('Hardware & Embedded Systems',626,352,370);
   // mounting-hole copper rings
   holes.forEach(([x,y])=>{ c.fillStyle='#8FA6C6'; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); });
   delete c.fillText;
