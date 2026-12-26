@@ -216,10 +216,10 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 header{background:color-mix(in srgb,var(--page) 90%,transparent);border-bottom:1px solid var(--rule);transition:background-color .8s var(--ease),border-color .8s}
 .logo{color:var(--text);gap:0;transition:color .8s}
 .lname{font-size:21px;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.mslot{display:block;flex:none;width:46px;height:44px;margin-right:12px;transition:width .8s var(--ease),margin .8s var(--ease)}
+.mslot{display:block;flex:none;width:54px;height:48px;margin-right:12px;transition:width .8s var(--ease),margin .8s var(--ease)}
 body[data-v=home] .mslot{width:0;margin-right:0}
 .mini{display:block;overflow:visible;cursor:pointer}
-.mslot .mini{width:46px;height:57px;margin:-8px 0 0 -2px}
+.mslot .mini{width:54px;height:67px;margin:-11px 0 0 -2px}
 .mini .hand{transform-box:view-box;transform-origin:25px 196px;animation:mewave 5s ease-in-out infinite}
 .mini.athome .hand{animation:mewave2 2.6s ease-in-out infinite}
 .mini.flying .hand{animation:mewave2 .9s ease-in-out infinite}
@@ -250,7 +250,7 @@ p{color:inherit}
 .lede{color:var(--text);font-size:23px;line-height:1.42}
 .note{font-size:25px;line-height:1.1;color:var(--text)}
 .instr,.sample,.feat .meta,.pmeta,.when,.links span,.kgroup h4,.lb-bar small,.back,.feat .go,.btn,.avail,.wip,.done{text-transform:uppercase;letter-spacing:.14em}
-.instr{font-size:clamp(8.5px,2.45vw,11px);letter-spacing:.1em;color:var(--soft);white-space:nowrap;max-width:none}
+.instr{font-size:clamp(9px,2.75vw,14px);letter-spacing:.1em;color:var(--soft);white-space:nowrap;max-width:none}
 .when{font-size:14px;color:var(--text)}
 .where{color:var(--soft);font-size:19px}.where b,.where a{color:var(--text)}
 
@@ -278,8 +278,8 @@ p{color:inherit}
 .pic::before{content:"";position:absolute;inset:10px -10px -10px 10px;border-radius:16px;background:var(--blue);filter:none;opacity:1;z-index:-1}
 .pic img{border:0;box-shadow:none;border-radius:14px}
 .stage{--sh:clamp(380px,min(calc(100svh - 250px),90vw),900px);height:var(--sh)}
-.hslot{position:absolute;z-index:3;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:9%;width:84px;height:104px}
-.hslot .mini{width:84px;height:104px}
+.hslot{position:absolute;z-index:3;width:100px!important;height:124px!important;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:9%;width:84px;height:104px}
+.hslot .mini{width:100px;height:124px}
 .tag{border:1px solid var(--cherry);color:var(--cherry);background:var(--oat);font-size:16px;letter-spacing:.04em;transition:opacity .5s,background-color .3s,color .3s}
 .tag::before{content:none}
 .tag.hot,.tag:hover{background:var(--cherry);color:var(--oat)}
@@ -380,8 +380,8 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
   .wrap{padding:0 20px}
   .bar{gap:6px;padding-block:12px 4px}
   .lname{font-size:clamp(14px,4.4vw,18px);letter-spacing:.13em}
-  .mslot{width:36px;height:38px;margin-right:9px}
-  .mslot .mini{width:36px;height:45px;margin:-5px 0 0 -2px}
+  .mslot{width:42px;height:42px;margin-right:9px}
+  .mslot .mini{width:42px;height:52px;margin:-6px 0 0 -2px}
   nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(9px,3vw,18px)}
   nav a{min-height:34px;font-size:clamp(11px,3.05vw,13px);letter-spacing:.07em}
   nav a::after{bottom:7px}
@@ -392,10 +392,10 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
   .pic::before{inset:6px -6px -6px 6px;border-radius:12px}
   .stage canvas{top:120px;height:calc(100% - 120px)}
   .stage .fallback{inset:130px 6% 4% 6%}
-  .hslot{left:10px;bottom:4%;width:60px;height:74px}
-  .hslot .mini{width:60px;height:74px}
+  .hslot{left:10px;bottom:4%;width:74px!important;height:92px!important}
+  .hslot .mini{width:74px;height:92px}
   .tagline{padding:6px 0 34px}
-  .instr{letter-spacing:.05em}
+  .instr{letter-spacing:.03em}
   .headline{font-size:4.2vw}
   .intro{padding-top:28px}
   .name{font-size:clamp(38px,12.4vw,56px);letter-spacing:.04em}
@@ -431,7 +431,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
 .hello .note{font-family:Caveat,cursive!important;font-weight:600!important;font-size:30px;line-height:1;margin:0;white-space:nowrap}
 .hello{top:auto;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:calc(9% + 110px);transform:rotate(-4deg);transform-origin:left bottom}
 @media(max-width:600px){
-  .stage{--sh:clamp(330px,98vw,600px)}
+  .stage{--sh:clamp(340px,106vw,620px)}
   .stage canvas{top:0;height:100%}
   .stage .fallback{inset:10% 8% 16% 8%}
   .hello{left:12px;top:auto;bottom:calc(3% + 80px)}
@@ -475,6 +475,8 @@ body{--gm:rgb(165 186 213 / .38);--gM:rgb(165 186 213 / .75);
 body[data-v=experience],body[data-v=about]{--gm:rgb(228 216 194 / .42);--gM:rgb(75 11 12 / .14)}
 body[data-v=contact]{--gm:rgb(228 216 194 / .07);--gM:rgb(165 186 213 / .22)}
 header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter:blur(8px)}
+
+@media(max-width:360px){.hslot{width:62px!important;height:77px!important}.hslot .mini{width:62px;height:77px}}
 </style>
 </head>
 <body>
