@@ -1016,7 +1016,7 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
     setTimeout(()=>cat.remove(),1000);
   });
 }
-/* ---------- cursor: a little dot that leaves twinkling sparkles ---------- */
+/* ---------- cursor: a little dot that leaves a fading trail of via-style dots and rings ---------- */
 {
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion;
   const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring'), cv=document.getElementById('cur-trace');
@@ -1034,7 +1034,7 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
       return ['75,11,12','143,166,198']; }
     function spawn(x,y,now,big){ const cols=palette();
       parts.push({x:x+(Math.random()-.5)*8, y:y+(Math.random()-.5)*8, vx:(Math.random()-.5)*0.04, vy:0.012+Math.random()*0.03,
-        t:now, s:(big?8:5)+Math.random()*(big?4:3), r:Math.random()*Math.PI, col:cols[(n++)%2]}); }
+        t:now, s:(big?4.5:2.6)+Math.random()*(big?2.5:1.6), r:0, col:cols[n%2], ring:(n++%3===1)}); }
     addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY;
       if(!shown){ shown=true; document.documentElement.classList.add('cc-on'); }
       const el=e.target; hot = !!(el.closest && el.closest(hotSel)) || !!(el.closest && el.closest('#stage') && document.getElementById('stage').style.cursor==='pointer');
@@ -1045,10 +1045,10 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
     addEventListener('pointerdown',e=>{ down=true; if(e.pointerType==='mouse'){ const now=performance.now(); for(let i=0;i<5;i++) spawn(mx,my,now,true); } if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
     addEventListener('pointerup',()=>{ down=false; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
     document.addEventListener('mouseleave',()=>{ shown=false; document.documentElement.classList.remove('cc-on'); });
-    function star(x,y,s,rot){ // soft four-point sparkle
-      c.save(); c.translate(x,y); c.rotate(rot); c.beginPath();
-      c.moveTo(0,-s); c.quadraticCurveTo(0,0,s,0); c.quadraticCurveTo(0,0,0,s); c.quadraticCurveTo(0,0,-s,0); c.quadraticCurveTo(0,0,0,-s);
-      c.fill(); c.restore(); }
+    function mark(p,s,a){ // via-style marks: solid pads and hollow rings
+      c.beginPath(); c.arc(p.x,p.y,s,0,Math.PI*2);
+      if(p.ring){ c.strokeStyle=`rgba(${p.col},${a})`; c.lineWidth=1.2; c.stroke(); }
+      else { c.fillStyle=`rgba(${p.col},${a})`; c.fill(); } }
     let prev=performance.now();
     function loop(now){
       const dt=Math.min(40,now-prev); prev=now;
@@ -1059,9 +1059,8 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
       parts=parts.filter(p=>now-p.t<LIFE);
       for(const p of parts){
         const age=(now-p.t)/LIFE, pop=age<0.25? age/0.25 : 1-(age-0.25)/0.75;   // grow in, then shrink away
-        p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=0.002*dt;
-        c.fillStyle=`rgba(${p.col},${(0.9*pop).toFixed(3)})`;
-        star(p.x,p.y,p.s*(0.4+0.6*pop),p.r);
+        p.x+=p.vx*dt; p.y+=p.vy*dt;
+        mark(p, p.s*(p.ring?(0.8+0.7*(1-pop)):(0.5+0.5*pop)), (0.85*pop).toFixed(3));
       }
       if(parts.length || down) raf=requestAnimationFrame(loop); else { c.clearRect(0,0,W,H); raf=0; }
     }
