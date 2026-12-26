@@ -202,6 +202,10 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat img{border-bottom:2px solid var(--ink)}.feat .in{border-left:0}.gallery{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* click cat */
+.clickcat{position:fixed;width:58px;height:auto;margin:-82px 0 0 -29px;z-index:60;pointer-events:none;user-select:none;transform-origin:50% 100%;animation:catpop 2s ease forwards}
+@keyframes catpop{0%{transform:scale(.2) translateY(16px);opacity:0}10%{transform:scale(1.12) translateY(-4px);opacity:1}18%{transform:scale(1)}30%{transform:rotate(-6deg)}42%{transform:rotate(5deg)}54%{transform:rotate(0)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.clickcat{animation:catfade 2s linear forwards}@keyframes catfade{0%,85%{opacity:1}100%{opacity:0}}}
 /* cursor field: PCB-style dot grid + trace ring that follow the pointer */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 @media(hover:none),(prefers-reduced-motion:reduce){#fx{display:none}}
@@ -600,6 +604,15 @@ document.getElementById('tl').innerHTML = jobs.map(j=>`<li><div class="when">${e
     me.addEventListener('animationend',()=>me.classList.remove('blink'));
   }
 }
+/* ---------- click cat: pops up where you click for 2 s ---------- */
+addEventListener('click',e=>{
+  if(!e.isTrusted || (e.clientX===0 && e.clientY===0)) return;   // ignore keyboard "clicks"
+  const cat=document.createElement('img');
+  cat.src='img/cat.png'; cat.alt=''; cat.className='clickcat';
+  cat.style.left=e.clientX+'px'; cat.style.top=e.clientY+'px';
+  document.body.appendChild(cat);
+  setTimeout(()=>cat.remove(),2000);
+});
 /* ---------- cursor effect ---------- */
 {
   const fx=document.getElementById('fx');
@@ -612,7 +625,6 @@ document.getElementById('tl').innerHTML = jobs.map(j=>`<li><div class="when">${e
     let mx=-999,my=-999, rx=-999,ry=-999, energy=0, last=0, running=false;
     const ripples=[], trail=[];
     addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY; if(rx<-500){rx=mx;ry=my;} energy=1; trail.push({x:mx,y:my,a:1}); if(trail.length>14) trail.shift(); kick(); },{passive:true});
-    addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; ripples.push({x:e.clientX,y:e.clientY,r:4,a:1}); kick(); },{passive:true});
     document.addEventListener('mouseleave',()=>{ energy=0; });
     function kick(){ if(!running){ running=true; requestAnimationFrame(draw); } }
     function draw(now){
