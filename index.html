@@ -955,9 +955,9 @@ function twStart(el){
   const step=()=>{
     const i=++el._i; typed.textContent=full.slice(0,i); ghost.textContent=full.slice(i);
     if(i>=full.length){ el._t=setTimeout(()=>cur&&cur.classList.add('gone'),900); el._t2=setTimeout(()=>cur&&cur.remove(),1400); return; }
-    const ch=full[i-1]; el._t=setTimeout(step, (ch==='.' && i<full.length)?240 : 22);   // whole line ≈1.4 s
+    const ch=full[i-1]; el._t=setTimeout(step, (ch==='.' && i<full.length)?110 : 14);   // whole line ≈0.85 s
   };
-  el._t=setTimeout(step,80);
+  el._t=setTimeout(step,30);
 }
 
 const io=new IntersectionObserver(entries=>{
