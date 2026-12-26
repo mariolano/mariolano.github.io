@@ -453,6 +453,13 @@ body[data-v=contact] #cur-dot{background:var(--oat)}
 body[data-v=contact] #cur-ring{border-color:rgb(228 216 194 / .6)}
 body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color:rgb(228 216 194 / .4)}
 @media (hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
+
+/* place & year lines: bolder and easier to read */
+.feat .meta{font-weight:700!important;font-size:13px;color:var(--text);letter-spacing:.12em}
+.feat:nth-of-type(even) .meta{color:var(--oat)}
+.pmeta{font-weight:700!important;font-size:14px;color:var(--text)}
+.pmeta *{font-weight:700!important}
+.pmeta .wip,.pmeta .done{font-weight:400!important}
 </style>
 </head>
 <body>
@@ -514,7 +521,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
     <div class="in">
       <span class="done"><i></i>Completed — Functional Prototype</span>
       <h3>Mycsology Foods — Automated Fermentation Chamber</h3>
-      <p class="meta">Generate Product Development Studio — Electrical Engineering Member · 2026</p>
+      <p class="meta">Generate Product Development Studio · 2026</p>
       <p>Mycsology Foods is a food biotechnology startup developing nutrient-dense ingredients through solid-state fermentation and a recipient of a 2025 NASA STTR Phase I award supporting food production research for future space missions. Through Generate Product Development Studio, our team developed an automated benchtop fermentation chamber integrating environmental sensing, heating, cooling, airflow control, and motorized mixing to maintain consistent conditions throughout the 48–72-hour fermentation cycle.</p>
       <ul class="bubbles sm"><li>Altium Designer</li><li>STM32F405</li><li>Embedded Systems</li><li>PCB Design</li><li>Schematic Capture</li><li>Mixed-Signal Circuit Design</li><li>ADC</li><li>RC Filtering</li><li>Hall-Effect Sensing</li><li>I²C</li><li>I²C Multiplexing</li><li>1-Wire</li><li class="more">+14 more</li></ul>
       <span class="go">View project →</span>
@@ -525,7 +532,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
     <div class="in">
       <span class="wip"><i></i>Research in progress</span>
       <h3>Ocular Telemetry PCB</h3>
-      <p class="meta">Vahabikashi Lab: Multiscale Mechanobiology &amp; Soft Bioelectronics Research Group · Electrical Engineer · 2026</p>
+      <p class="meta">Vahabikashi Lab · 2026</p>
       <p>Designed a compact ocular telemetry PCB platform for continuous intraocular-pressure monitoring, progressing from a 4-layer ESP32-C3 design to an 8-layer nRF54L15-based system. The hardware integrates dual I²C pressure sensors, BLE communication, RF matching, and low-power power-management design. The latest revision incorporates high-density BGA routing, controlled-impedance signal traces, multilayer power distribution, and SWD/UART debugging interfaces.</p>
       <ul class="bubbles sm"><li>PCB Design</li><li>Altium Designer</li><li>KiCad</li><li>nRF</li><li>ESP32</li><li>BLE</li><li>I²C</li><li>BGA Routing</li><li>8-Layer PCB</li><li>Controlled Impedance</li><li>RF</li><li>Low-Power Design</li><li>Battery Management</li><li>SWD</li><li>UART</li><li>Wireless Power Transfer</li></ul>
       <span class="go">View project →</span>
@@ -536,7 +543,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
     <div class="in">
       <span class="wip"><i></i>Research in progress</span>
       <h3>Wireless Power Transfer for a Battery-Free Cardiac Patch</h3>
-      <p class="meta">Vahabikashi Lab: Multiscale Mechanobiology &amp; Soft Bioelectronics Research Group · Electrical Engineering Researcher · 2026</p>
+      <p class="meta">Vahabikashi Lab · 2026</p>
       <p>Biodegradable cardiac patches need electrical stimulation, but powering thin implants without batteries or wires remains a challenge. This project focuses on developing a 13.56 MHz inductive wireless power transfer (WPT) system that transfers energy from an external transmitter (Tx) to a subdermal receiver (Rx). The main engineering challenge is maintaining reliable power delivery across tissue-depth distances while minimizing receiver size.</p>
       <ul class="bubbles sm"><li>KiCad</li><li>LPKF R4 Laser Cutter</li><li>VNA</li><li>Oscilloscope</li><li>Function Generator</li><li>DC Power Supply</li><li>Digital Multimeter (DMM)</li><li>RF Circuit Design</li><li>Inductive Coupling</li><li>LC Resonance Tuning</li><li>Rigid/Flexible PCB Design</li></ul>
       <span class="go">View project →</span>
@@ -586,7 +593,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
 <section class="view" id="v-project-myco"><div class="wrap page"><article class="proj">
   <a class="back" href="#projects">← All projects</a>
   <h2 class="ptitle">Mycsology Foods — Automated Fermentation Chamber</h2>
-  <p class="pmeta"><b>Generate Product Development Studio — Electrical Engineering Member</b><span>2026</span><span class="done"><i></i>Completed — Functional Prototype</span></p>
+  <p class="pmeta"><b>Generate Product Development Studio</b><span>2026</span><span class="done"><i></i>Completed — Functional Prototype</span></p>
 
   <section class="psec">
     <a class="plogo" href="https://mycsology.com/" target="_blank" rel="noopener"><img src="img/myco-logo.png?v=2" width="700" height="177" alt="Mycsology Foods logo"></a>
@@ -638,7 +645,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
 <section class="view" id="v-project-wpt"><div class="wrap page"><article class="proj">
   <a class="back" href="#projects">← All projects</a>
   <h2 class="ptitle">Wireless Power Transfer for a Battery-Free Cardiac Patch</h2>
-  <p class="pmeta"><b>Vahabikashi Lab: Multiscale Mechanobiology &amp; Soft Bioelectronics Research Group</b><span>Electrical Engineering Researcher</span><span>2026</span><span class="wip"><i></i>Research in progress</span></p>
+  <p class="pmeta"><b>Vahabikashi Lab</b><span>2026</span><span class="wip"><i></i>Research in progress</span></p>
 
   <section class="psec">
     <figure class="shot wide"><button type="button" data-full="img/wpt-flow.png" data-cap="System Block Diagram"><img src="img/wpt-flow.png" width="1262" height="432" alt="Workflow: 1 function generator makes a 13.56 MHz AC signal, 2 Tx coil creates a changing magnetic field, wireless link, 3 Rx coil picks up the field as AC voltage, 4 rectifier turns AC into DC, 5 voltage regulator keeps the DC steady, then the patch electronics run with no battery" loading="lazy"></button>
@@ -672,7 +679,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
 <section class="view" id="v-project-ocular"><div class="wrap page"><article class="proj">
   <a class="back" href="#projects">← All projects</a>
   <h2 class="ptitle">Ocular Telemetry PCB <em>— Research in Progress</em></h2>
-  <p class="pmeta"><b>Vahabikashi Lab: Multiscale Mechanobiology &amp; Soft Bioelectronics Research Group</b><span>Electrical Engineer</span><span>2026</span><span class="wip"><i></i>Ongoing research</span></p>
+  <p class="pmeta"><b>Vahabikashi Lab</b><span>2026</span><span class="wip"><i></i>Ongoing research</span></p>
 
   <section class="psec">
     <figure class="shot"><button type="button" data-full="img/oc-block.png" data-cap="System architecture: nRF54L15-based platform"><img src="img/oc-block.png" width="2048" height="1070" alt="System block diagram in three parts. Power path: battery, ON/OFF switch and 3.3 V LDO feeding the nRF54L15 MCU and two pressure sensors. System connections: nRF54L15 with pressure sensors on I2C bus 1 and bus 2, 32.768 kHz and 32 MHz crystals, SWD debug, UART, and antenna for BLE. Operation flow: sleep 5 minutes, wake, read sensors, BLE transmit, repeat." loading="lazy"></button>
