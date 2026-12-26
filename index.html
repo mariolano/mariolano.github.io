@@ -619,14 +619,13 @@ document.getElementById('tl').innerHTML = jobs.map(j=>`<li><div class="when">${e
     }
     return false;
   };
-  let n=0;
   addEventListener('click',e=>{
     if(!e.isTrusted || (e.clientX===0 && e.clientY===0)) return;
     const x=e.clientX, y=e.clientY, w=50, h=50;
     // the cat's whole area must be blank: check a grid of points over it
     for(const fx of [-.5,0,.5]) for(const fy of [-1,-.5,0]) if(textAt(x+fx*w, y+fy*h)) return;
     const cat=document.createElement('img');
-    cat.src=(n++%2)?'img/cat2.png':'img/cat.png'; cat.alt=''; cat.className='clickcat'+((n%2)?'':' wide');
+    cat.src='img/cat2.png'; cat.alt=''; cat.className='clickcat wide';
     cat.style.left=x+'px'; cat.style.top=y+'px';
     document.body.appendChild(cat);
     setTimeout(()=>cat.remove(),1000);
