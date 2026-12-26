@@ -538,7 +538,7 @@ body{font-size:17.5px}
 
 /* titles and large display text in Instrument Serif; body text stays Gelasio */
 :root{--display:"Instrument Serif",Georgia,serif}
-h1,h2,h3,.name,.ptitle,.headline,.kit-title,.head h2.hand,.lb-bar span{font-family:var(--display)!important;font-weight:400!important}
+.name,.headline,#v-experience .head h2,#v-projects .head h2,#v-about .head h2,#v-contact .head h2{font-family:var(--display)!important;font-weight:400!important}
 h2,.head h2.hand{letter-spacing:.06em;font-size:clamp(48px,7vw,92px)}
 .name{letter-spacing:.05em;font-size:clamp(40px,8.4vw,112px)}
 .headline{font-size:clamp(14px,4.1vw,52px)}
@@ -561,6 +561,18 @@ nav a{letter-spacing:.07em!important}
 p,li,.lede,.where{letter-spacing:0!important;word-spacing:0!important}
 .tl p,.psec p,.aboutx p,.feat .in p:not(.meta){line-height:1.6}
 h1,h2,h3,.name,.ptitle,.headline,.kit-title,.head h2.hand{word-spacing:normal}
+
+/* only the tagline, the big name and the four section titles use Instrument Serif; everything else is Gelasio */
+h3,.feat h3,.psec h3,.ptitle,.kit-title,.lb-bar span{font-family:var(--serif)!important;font-weight:500!important;letter-spacing:0}
+h3{font-size:24px}.feat h3{font-size:20px}.psec h3{font-size:27px}.ptitle{font-size:clamp(30px,4.2vw,50px)}.kit-title{font-size:30px}
+.tagline,.intro{text-align:center}
+.name{display:block;text-align:center;margin-left:auto;margin-right:auto;max-width:none}
+.headline{display:block;text-align:center;margin-left:auto;margin-right:auto}
+@media(max-width:600px){h3{font-size:21px}.feat h3{font-size:19px}.psec h3{font-size:23px}.ptitle{font-size:clamp(25px,7.6vw,34px)}.kit-title{font-size:26px}}
+
+/* true centering for the big name and the tagline, even when a line is wider than its column */
+.name{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:.26em;width:min(1180px,calc(100vw - 32px));position:relative;left:50%;translate:-50% 0}
+.headline{width:max-content;max-width:none;position:relative;left:50%;translate:-50% 0}
 </style>
 </head>
 <body>
@@ -1334,7 +1346,7 @@ if(!window.THREE){ fallback(); } else { try {
   c.textAlign='left';
   const fitText=(s,x,y,maxW)=>{ const w=c.measureText(s).width; if(w<=maxW){ c.fillText(s,x,y); return; } c.save(); c.translate(x,y); c.scale(maxW/w,1); c.fillText(s,0,0); c.restore(); };
   c.font='700 39px "Gelasio",Georgia,serif'; c.letterSpacing='4px'; fitText('MARIA OLANO ARRUNATEGUI',624,282,540); c.letterSpacing='0px';
-  c.font='700 28px "Gelasio",Georgia,serif'; fitText('Computer Engineering',626,320,370); fitText('Hardware & Embedded Systems',626,352,370);
+  { const ftB=c.fillText; c.fillText=_ft; c.font='400 29px "Gelasio",Georgia,serif'; fitText('Computer Engineering',626,320,370); fitText('Hardware & Embedded Systems',626,352,370); c.fillText=ftB; }
   // mounting-hole copper rings
   holes.forEach(([x,y])=>{ c.fillStyle='#8FA6C6'; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); });
   delete c.fillText;
