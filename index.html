@@ -570,9 +570,16 @@ h3{font-size:24px}.feat h3{font-size:20px}.psec h3{font-size:27px}.ptitle{font-s
 .headline{display:block;text-align:center;margin-left:auto;margin-right:auto}
 @media(max-width:600px){h3{font-size:21px}.feat h3{font-size:19px}.psec h3{font-size:23px}.ptitle{font-size:clamp(25px,7.6vw,34px)}.kit-title{font-size:26px}}
 
+/* the split words inside display titles must inherit Instrument Serif, not fall back to Gelasio */
+.name *,.headline *,#v-about .head h2 *{font-family:var(--display)!important;font-weight:400!important}
+
 /* true centering for the big name and the tagline, even when a line is wider than its column */
 .name{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:.26em;width:min(1180px,calc(100vw - 32px));position:relative;left:50%;translate:-50% 0}
-.headline{width:max-content;max-width:none;position:relative;left:50%;translate:-50% 0}
+.headline{width:max-content;max-width:none;position:relative;left:50%;translate:-50% 0;margin-left:0!important;margin-right:0!important}
+.name{margin-left:0!important;margin-right:0!important}
+.headline .tw-typed,.headline .tw-ghost{font-family:var(--display)!important;font-weight:400!important}
+/* big name: "Maria Olano" on top, "Arrunategui" centered underneath */
+.name>.w:nth-of-type(3){flex-basis:100%;text-align:center}
 </style>
 </head>
 <body>
