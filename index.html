@@ -536,7 +536,7 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
 <section class="view" id="v-projects"><div class="wrap page">
   <div class="head"><h2>Projects</h2></div>
   <a class="feat" href="#project-bcm">
-    <div class="fmedia"><img src="img/block.png" alt="System block diagram of the Driver-Interface ECU and Body Control Module linked by CAN" loading="lazy"></div>
+    <div class="fmedia"><img src="img/block.png?v=3" alt="System block diagram of the Driver-Interface ECU and Body Control Module linked by CAN" loading="lazy"></div>
     <div class="in">
       <h3>Body Control Module (BCM) &amp; Driver-Interface ECU</h3>
       <p class="meta">actnano Inc. · 2026</p>
@@ -556,7 +556,7 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
     </div>
   </a>
   <a class="feat" href="#project-ocular">
-    <div class="fmedia"><span class="wip"><i></i>Research in progress</span><img src="img/oc-block.png" alt="System block diagram of the nRF54L15-based ocular telemetry platform" loading="lazy"></div>
+    <div class="fmedia"><span class="wip"><i></i>Research in progress</span><img src="img/oc-block.png?v=3" alt="System block diagram of the nRF54L15-based ocular telemetry platform" loading="lazy"></div>
     <div class="in">
       <h3>Ocular Telemetry PCB</h3>
       <p class="meta">Vahabikashi Lab · 2026</p>
@@ -566,7 +566,7 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
     </div>
   </a>
   <a class="feat" href="#project-wpt">
-    <div class="fmedia"><span class="wip"><i></i>Research in progress</span><img src="img/wpt-flow.png" alt="Wireless power transfer workflow: function generator, Tx coil, wireless link, Rx coil, rectifier, voltage regulator, patch electronics" loading="lazy"></div>
+    <div class="fmedia"><span class="wip"><i></i>Research in progress</span><img src="img/wpt-flow.png?v=3" alt="Wireless power transfer workflow: function generator, Tx coil, wireless link, Rx coil, rectifier, voltage regulator, patch electronics" loading="lazy"></div>
     <div class="in">
       <h3>Wireless Power Transfer for a Battery-Free Cardiac Patch</h3>
       <p class="meta">Vahabikashi Lab · 2026</p>
@@ -589,22 +589,22 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
   <section class="psec">
     <h3>Hardware Design</h3>
     <p>I developed custom PCB footprints, schematics, and layouts in Altium Designer, integrating 12 V, 5 V, and 3.3 V power distribution, DC-DC conversion, linear voltage regulation, fuse protection, MOSFET-based switching, reverse-polarity protection, transient-voltage suppression, and analog and digital signal interfacing. The motor control circuitry incorporated an H-bridge motor driver for bidirectional PWM control, quadrature encoder feedback for position tracking, and ADC-based current sensing designed to support overcurrent protection and stall detection. Both PCBs used STM32G491RET6 microcontrollers and communicated through Classical CAN at 500 kbit/s, incorporating controlled-impedance differential routing and bus termination based on the ISO 11898-2 standard.</p>
-    <figure class="shot" style="margin-top:32px"><button type="button" data-full="img/bcm-arch.png" data-cap="BCM Hardware Architecture — Simplified Overview"><img src="img/bcm-arch.png" width="1902" height="752" alt="Simplified BCM architecture: 12 V input through protection (fuse, reverse polarity, TVS), a 12 V to 5 V 2 A buck converter that also feeds the UI board, and a 3.3 V regulator powering the STM32 microcontroller (ARM Cortex-M4, 12-bit ADC, PWM, GPIO, CAN). The MCU talks to the UI board through a 500 kbit/s CAN transceiver, drives an LED driver for two headlights and two rear lights, an H-bridge for the 12 V window motor, and a buzzer and status LEDs, and reads motor current and encoder feedback. USB-C and SWD are used for programming and debug." loading="lazy"></button>
+    <figure class="shot" style="margin-top:32px"><button type="button" data-full="img/bcm-arch.png?v=3" data-cap="BCM Hardware Architecture — Simplified Overview"><img src="img/bcm-arch.png?v=3" width="2232" height="912" alt="Simplified BCM architecture: 12 V input through protection (fuse, reverse polarity, TVS), a 12 V to 5 V 2 A buck converter that also feeds the UI board, and a 3.3 V regulator powering the STM32 microcontroller (ARM Cortex-M4, 12-bit ADC, PWM, GPIO, CAN). The MCU talks to the UI board through a 500 kbit/s CAN transceiver, drives an LED driver for two headlights and two rear lights, an H-bridge for the 12 V window motor, and a buzzer and status LEDs, and reads motor current and encoder feedback. USB-C and SWD are used for programming and debug." loading="lazy"></button>
       <figcaption><b>BCM Hardware Architecture — Simplified Overview</b></figcaption></figure>
-    <figure class="shot" style="margin-top:32px"><button type="button" data-full="img/ui-arch.png" data-cap="Driver-Interface ECU Hardware Architecture — Simplified Overview"><img src="img/ui-arch.png" width="1906" height="738" alt="Simplified Driver-Interface ECU architecture: inputs from the ignition key (ACC, OFF, READY), a 10 kΩ headlight dimmer potentiometer read by the ADC, ten debounced push buttons, and heater and wiper switches, powered by 5 V from the BCM and a 3.3 V regulator, feed the STM32 microcontroller, which drives 11 status LEDs, hazard, turn, light and dome indicator LEDs, and heater and wiper LEDs, talks to the BCM through a 500 kbit/s CAN transceiver, and uses USB-C and SWD for programming and debug" loading="lazy"></button>
+    <figure class="shot" style="margin-top:32px"><button type="button" data-full="img/ui-arch.png?v=3" data-cap="Driver-Interface ECU Hardware Architecture — Simplified Overview"><img src="img/ui-arch.png?v=3" width="2215" height="900" alt="Simplified Driver-Interface ECU architecture: inputs from the ignition key (ACC, OFF, READY), a 10 kΩ headlight dimmer potentiometer read by the ADC, ten debounced push buttons, and heater and wiper switches, powered by 5 V from the BCM and a 3.3 V regulator, feed the STM32 microcontroller, which drives 11 status LEDs, hazard, turn, light and dome indicator LEDs, and heater and wiper LEDs, talks to the BCM through a 500 kbit/s CAN transceiver, and uses USB-C and SWD for programming and debug" loading="lazy"></button>
       <figcaption><b>Driver-Interface ECU Hardware Architecture — Simplified Overview</b></figcaption></figure>
   </section>
 
   <section class="psec">
     <h3>Firmware Development</h3>
     <p>I developed embedded C firmware to manage ignition states, motor control, lighting sequences, security functions, and communication between ECUs. I configured priority-based transmission queues and 11-bit identifier arbitration, using CAN's non-destructive bitwise arbitration mechanism, where dominant bits (0) override recessive bits (1). Lower numerical identifiers were assigned to ignition commands, window control, and motor fault reporting to prioritize them over general accessory commands and diagnostic telemetry. I also implemented an internal lighting hierarchy that prioritized security alarms, followed by hazard lights, turn signals, and normal headlight and taillight operation. The hardware architecture integrated custom automotive diagnostic firmware for real-time motor current monitoring, programmable overcurrent protection, encoder-based travel limits, CAN fault reporting, and automatic motor shutdown upon fault detection.</p>
-    <figure class="shot" style="margin-top:36px"><button type="button" data-full="img/can-firmware.png" data-cap="BCM Firmware Loop and CAN Message Priority"><img src="img/can-firmware.png" width="2006" height="836" alt="The Driver ECU (UI) sends 0x080 commands over a 500 kbit/s CAN bus and receives 0x090 status from the BCM, whose firmware loop repeats Receive, Check, Act, Monitor and Report, checking READY and faults before acting. Priority: the lower ID wins the bus, since at the first differing bit 0 beats 1. Messages: 0x080 critical commands UI to BCM 20 ms; 0x090 motor status BCM to UI 20 ms; 0x100 security commands UI to BCM 20 ms; 0x120 body commands UI to BCM 50 ms; 0x180 body status BCM to UI 50 ms; 0x280 diagnostics BCM to UI 100 ms, each shown as its 11-bit identifier" loading="lazy"></button>
+    <figure class="shot" style="margin-top:36px"><button type="button" data-full="img/can-firmware.png?v=3" data-cap="BCM Firmware Loop and CAN Message Priority"><img src="img/can-firmware.png?v=3" width="2212" height="924" alt="The Driver ECU (UI) sends 0x080 commands over a 500 kbit/s CAN bus and receives 0x090 status from the BCM, whose firmware loop repeats Receive, Check, Act, Monitor and Report, checking READY and faults before acting. Priority: the lower ID wins the bus, since at the first differing bit 0 beats 1. Messages: 0x080 critical commands UI to BCM 20 ms; 0x090 motor status BCM to UI 20 ms; 0x100 security commands UI to BCM 20 ms; 0x120 body commands UI to BCM 50 ms; 0x180 body status BCM to UI 50 ms; 0x280 diagnostics BCM to UI 100 ms, each shown as its 11-bit identifier" loading="lazy"></button>
       <figcaption><b>BCM Firmware Loop and CAN Message Priority</b></figcaption></figure>
   </section>
 
   <section class="psec">
     <h3>State Machine Example: Ignition Key &amp; Window Motor Control</h3>
-    <figure class="shot"><button type="button" data-full="img/fsm.png" data-cap="State machine: ignition key &amp; window motor control"><img src="img/fsm.png" width="2048" height="838" alt="State machines: the BCM moves between DISABLED, STOPPED, UP and DOWN based on ignition state and window commands; the Driver-Interface ECU moves between OFF, ACC and READY with the key; they exchange commands and status over CAN" loading="lazy"></button></figure>
+    <figure class="shot"><button type="button" data-full="img/fsm.png?v=3" data-cap="State machine: ignition key &amp; window motor control"><img src="img/fsm.png?v=3" width="2215" height="928" alt="State machines: the BCM moves between DISABLED, STOPPED, UP and DOWN based on ignition state and window commands; the Driver-Interface ECU moves between OFF, ACC and READY with the key; they exchange commands and status over CAN" loading="lazy"></button></figure>
     <p>The UI ECU reads the ignition key position and window control inputs, then sends commands to the BCM via CAN. The BCM enables motor operation only in the READY state, controls window movement based on UP/DOWN commands, and stops the motor when a button is released, a limit is reached, or a fault is detected.</p>
   </section>
 
@@ -674,7 +674,7 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
   <p class="pmeta"><b>Vahabikashi Lab</b><span>2026</span><span class="wip"><i></i>Research in progress</span></p>
 
   <section class="psec">
-    <figure class="shot wide"><button type="button" data-full="img/wpt-flow.png" data-cap="System Block Diagram"><img src="img/wpt-flow.png" width="1262" height="432" alt="Workflow: 1 function generator makes a 13.56 MHz AC signal, 2 Tx coil creates a changing magnetic field, wireless link, 3 Rx coil picks up the field as AC voltage, 4 rectifier turns AC into DC, 5 voltage regulator keeps the DC steady, then the patch electronics run with no battery" loading="lazy"></button>
+    <figure class="shot wide"><button type="button" data-full="img/wpt-flow.png?v=3" data-cap="System Block Diagram"><img src="img/wpt-flow.png?v=3" width="2256" height="658" alt="Workflow: 1 function generator makes a 13.56 MHz AC signal, 2 Tx coil creates a changing magnetic field, wireless link, 3 Rx coil picks up the field as AC voltage, 4 rectifier turns AC into DC, 5 voltage regulator keeps the DC steady, then the patch electronics run with no battery" loading="lazy"></button>
       <figcaption><b>System Block Diagram</b></figcaption></figure>
   </section>
 
@@ -708,7 +708,7 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
   <p class="pmeta"><b>Vahabikashi Lab</b><span>2026</span><span class="wip"><i></i>Ongoing research</span></p>
 
   <section class="psec">
-    <figure class="shot"><button type="button" data-full="img/oc-block.png" data-cap="System architecture: nRF54L15-based platform"><img src="img/oc-block.png" width="2048" height="1070" alt="System block diagram in three parts. Power path: battery, ON/OFF switch and 3.3 V LDO feeding the nRF54L15 MCU and two pressure sensors. System connections: nRF54L15 with pressure sensors on I2C bus 1 and bus 2, 32.768 kHz and 32 MHz crystals, SWD debug, UART, and antenna for BLE. Operation flow: sleep 5 minutes, wake, read sensors, BLE transmit, repeat." loading="lazy"></button>
+    <figure class="shot"><button type="button" data-full="img/oc-block.png?v=3" data-cap="System architecture: nRF54L15-based platform"><img src="img/oc-block.png?v=3" width="2220" height="909" alt="Block diagram: battery, ON/OFF switch, 3.3 V LDO and 32.768 kHz and 32 MHz crystals feed the nRF54L15 BLE microcontroller, which connects to pressure sensors on I2C bus 1 and bus 2, a BLE antenna, UART and SWD debug. Cycle: sleep 5 minutes, wake, read sensors, BLE transmit." loading="lazy"></button>
       <figcaption><span class="cap">System architecture of the newest revision of the ocular telemetry PCB, including battery power distribution, dual pressure-sensor interfaces, BLE communication, and the low-power sensing cycle.</span></figcaption></figure>
     <p>The goal is to develop a compact ocular telemetry platform for glaucoma and disease-pathophysiology research, enabling continuous intraocular-pressure monitoring through low-power pressure sensing and wireless data transmission. The long-term goal is to integrate inductive wireless power transfer to support a fully untethered bioelectronic sensing platform for long-term studies.</p>
   </section>
@@ -1462,7 +1462,7 @@ if(!window.THREE){ fallback(); } else { try {
     tilt.rotation.x += (tiltT - tilt.rotation.x)*0.15;
     board.position.z = reduce?0:Math.sin(t*1.4)*0.12;
     for(const p of parts){
-      const d = p.userData; const k = reduce?1:ease(Math.min(1, Math.max(0,(t - 0.08 - d.delay*0.028)/0.42)));
+      const d = p.userData; const k = reduce?1:ease(Math.min(1, Math.max(0,(t - 0.15 - d.delay*0.06)/0.8)));
       if(d.link!==undefined){ d.lift += ((hover===p?1:0) - d.lift)*0.15; d.ready=k>=1; }
       const u=1-k, a=u*d.rz, ca=Math.cos(a), sa=Math.sin(a);
       p.rotation.z = a;   // rotate about board origin, then shift so the part spins about its own centre
