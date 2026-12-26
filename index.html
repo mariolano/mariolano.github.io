@@ -21,7 +21,13 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
 .bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:14px}
 .logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:23px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo i{width:14px;height:14px;border-radius:50%;background:var(--led);box-shadow:0 0 0 2px var(--ink);animation:blink 2.4s infinite}
+.logo .me{width:54px;height:54px;flex:none;margin:-12px 0 -12px -6px;overflow:visible}
+.logo .me *{vector-effect:non-scaling-stroke}
+.logo .me .hand{transform-box:view-box;transform-origin:52px 50px;animation:mewave 4.5s ease-in-out infinite}
+.logo:hover .me .hand{animation-duration:.9s}
+@keyframes mewave{0%,62%,100%{transform:rotate(0)}68%,80%{transform:rotate(-18deg)}74%,86%{transform:rotate(16deg)}}
+@media(max-width:600px){.logo .me{width:44px;height:44px;margin:-10px 0 -10px -4px}}
+@media(prefers-reduced-motion:reduce){.logo .me .hand{animation:none}}
 @keyframes blink{0%,60%{opacity:1}70%,90%{opacity:.15}}
 nav{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:2px;background:var(--line);border:2px solid var(--line);border-radius:4px;overflow:hidden}
 nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;white-space:nowrap;font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;text-decoration:none;font-weight:500;background:#fff;justify-content:center;transition:background .2s,color .2s}
@@ -193,21 +199,31 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat img{border-bottom:2px solid var(--ink)}.feat .in{border-left:0}.gallery{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* waving cartoon of Maria, bottom-right */
-.hg{position:fixed;right:18px;bottom:8px;width:122px;z-index:35;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hg svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
-.hg .arm{transform-box:view-box;transform-origin:88px 112px;transform:rotate(-6deg);transition:transform .3s}
-.hg.waving .arm{animation:hgwave .8s ease-in-out infinite}
-@keyframes hgwave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
-.hg-bubble{position:absolute;right:84px;top:0;background:#fff;border:1.5px solid var(--ink);border-radius:14px 14px 2px 14px;padding:1px 11px 3px;font-family:Caveat,cursive;font-size:22px;line-height:1.1;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .25s,transform .25s;pointer-events:none}
-.hg.waving .hg-bubble{opacity:1;transform:none}
-@media(max-width:600px){.hg{width:78px;right:8px;bottom:6px}.hg-bubble{right:54px;font-size:19px}}
-@media(prefers-reduced-motion:reduce){.hg.waving .arm{animation:none;transform:rotate(8deg)}}
+/* cursor field: PCB-style dot grid + trace ring that follow the pointer */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media(hover:none),(prefers-reduced-motion:reduce){#fx{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="logo" href="#home"><i></i>Maria Olano Arrunategui</a>
+  <a class="logo" href="#home"><svg class="me" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 56 C10 42 10 26 15 18 C20 9 40 7 47 16 C52 23 52 40 49 56" fill="#fff"/>
+<path d="M22 46 C22 50 21 52 19 54 M40 46 C40 50 41 52 43 54"/>
+<path d="M17 60 C19 54 25 52 31 52 C37 52 43 54 45 60" fill="#fff"/>
+<path d="M24 55.5 C28 57.5 34 57.5 38 55.5"/>
+<path d="M18 30 C17 42 23 49 31 49 C39 49 45 42 44 30" fill="#fff"/>
+<path d="M17 33 C16 20 23 14 31 14 C39 14 46 20 45 33 C44 29 43 27 41.5 26 C40 24 37 22 31 22 C25 22 22 24 20.5 26 C19 27 18 29 17 33Z" fill="#fff"/>
+<path d="M26 22.4 C25.6 25 25.2 27 24.6 28.6 M33.5 22.2 C33.8 24.8 33.6 27 33 28.8"/>
+<path d="M21 18.5 C22 17.4 23 16.8 24 16.6 M38.5 16.8 C39.6 17.2 40.4 17.8 41 18.6"/>
+<path d="M30 12.5 C30.5 11.6 31.2 11.4 31.6 11.6"/>
+<rect x="20.5" y="31" width="8.6" height="6.4" rx="1.4"/>
+<rect x="32.9" y="31" width="8.6" height="6.4" rx="1.4"/>
+<path d="M29.1 33.4 C30.4 32.7 31.6 32.7 32.9 33.4 M20.5 33 L18.4 32.4 M41.5 33 L43.6 32.4"/>
+<ellipse cx="25" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
+<ellipse cx="37" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
+<path d="M29.2 42.2 C30.4 43.3 31.6 43.3 32.8 42.2"/>
+<g class="hand" transform="translate(1.5 0)"><path d="M49.6 50 L52 42.4 M52.6 51 L55 42.6"/><path d="M52 41.8 C50.2 39.5 50.6 36.3 52.4 35.7 L52.8 32.8 C53 31.8 54.4 31.8 54.5 32.9 L54.6 35.2 L55.2 32.1 C55.5 31.1 56.8 31.3 56.8 32.4 L56.4 35.6 L57.6 33.4 C58.1 32.5 59.3 33 59 34 L57.6 38.6 C57 40.8 55.5 42.4 53.5 42.6Z" fill="#fff"/></g>
+</svg>Maria Olano Arrunategui</a>
   <nav aria-label="Main menu" id="menu">
     <a href="#home">Main menu</a>
     <a href="#experience">Experience</a>
@@ -502,33 +518,7 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 
 <footer><div class="wrap">© 2026 Maria Olano Arrunategui · built by hand, one pin at a time</div></footer>
 
-<div class="hg" id="hg" role="img" aria-label="Cartoon of Maria waving hello">
-  <span class="hg-bubble">Hi!</span>
-  <svg viewBox="0 0 120 150" aria-hidden="true">
-    <path d="M28 50 C24 17 96 17 92 50 C98 76 98 98 92 113 L28 113 C22 98 22 76 28 50Z" fill="#1d1512"/>
-    <path d="M32 112 C26 126 25 140 26 150" stroke="#161616" stroke-width="11" stroke-linecap="round" fill="none"/>
-    <path d="M18 150 C18 117 33 101 60 101 C87 101 102 117 102 150Z" fill="#161616"/>
-    <rect x="54" y="79" width="12" height="24" rx="5" fill="#eac6ae"/>
-    <path d="M51 101 Q60 111 69 101Z" fill="#eac6ae"/>
-    <ellipse cx="60" cy="56" rx="24" ry="27" fill="#f3d6c2"/>
-    <path d="M34 52 C33 27 87 27 86 52 C82 38 70 32.5 61.6 34.5 L60 38.5 L58.4 34.5 C50 32.5 38 38 34 52Z" fill="#1d1512"/>
-    <path d="M35 53 C31 73 31 93 34 113 C37 117 42 117 44 113 C40 96 39 76 39.5 59Z" fill="#1d1512"/>
-    <path d="M85 53 C89 73 89 93 86 113 C83 117 78 117 76 113 C80 96 81 76 80.5 59Z" fill="#1d1512"/>
-    <circle cx="45" cy="68" r="3.6" fill="#f2a79b" opacity=".55"/>
-    <circle cx="75" cy="68" r="3.6" fill="#f2a79b" opacity=".55"/>
-    <ellipse cx="51" cy="59" rx="2.2" ry="2.6" fill="#241a16"/>
-    <ellipse cx="69" cy="59" rx="2.2" ry="2.6" fill="#241a16"/>
-    <circle cx="51" cy="58.5" r="8" fill="rgba(255,255,255,.18)" stroke="#121212" stroke-width="2.2"/>
-    <circle cx="69" cy="58.5" r="8" fill="rgba(255,255,255,.18)" stroke="#121212" stroke-width="2.2"/>
-    <path d="M59 58 Q60 56.8 61 58" stroke="#121212" stroke-width="2" fill="none"/>
-    <path d="M54 72 Q60 77.5 66 72" stroke="#9c4535" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-    <g class="arm">
-      <path d="M88 112 L105 85" stroke="#161616" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="107" cy="80" r="6.5" fill="#f3d6c2"/>
-      <path d="M103 75 L102 70 M106.5 74 L106.5 68.5 M110 75 L111 70" stroke="#f3d6c2" stroke-width="2.6" stroke-linecap="round"/>
-    </g>
-  </svg>
-</div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -612,18 +602,53 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 document.getElementById('tl').innerHTML = jobs.map(j=>`<li><div class="when">${esc(j.when)}</div><div><h3>${esc(j.role)}</h3><p class="where">${j.url?`<a href="${j.url}" target="_blank" rel="noopener">${esc(j.org)}</a>`:`<b>${esc(j.org)}</b>`}${j.loc?` · ${esc(j.loc)}`:''}${j.sub?`<br>${esc(j.sub)}`:''}</p>${j.paras.map(p=>`<p>${esc(p)}</p>`).join('')}<ul class="bubbles sm">${j.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('');
 
 
-/* ---------- waving cartoon ---------- */
+/* ---------- cursor effect ---------- */
 {
-  const hg=document.getElementById('hg');
-  if(hg){
-    let idle=null;
-    const wave=(ms)=>{ hg.classList.add('waving'); clearTimeout(idle); idle=setTimeout(()=>hg.classList.remove('waving'),ms); };
-    wave(2600);                                   // says hi when the page opens
-    addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') wave(1200); },{passive:true});
-    hg.addEventListener('click',()=>wave(2000));
-    if(!matchMedia('(hover:hover)').matches) setInterval(()=>wave(2000),9000);  // phones: wave every few seconds
+  const fx=document.getElementById('fx');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fx && fine){
+    const c=fx.getContext('2d'); let W=0,H=0,dpr=1;
+    const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*dpr;fx.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);};
+    size(); addEventListener('resize',size);
+    const G=22, R=150;                       // grid pitch and reveal radius (px)
+    let mx=-999,my=-999, rx=-999,ry=-999, energy=0, last=0, running=false;
+    const ripples=[], trail=[];
+    addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY; if(rx<-500){rx=mx;ry=my;} energy=1; trail.push({x:mx,y:my,a:1}); if(trail.length>14) trail.shift(); kick(); },{passive:true});
+    addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; ripples.push({x:e.clientX,y:e.clientY,r:4,a:1}); kick(); },{passive:true});
+    document.addEventListener('mouseleave',()=>{ energy=0; });
+    function kick(){ if(!running){ running=true; requestAnimationFrame(draw); } }
+    function draw(now){
+      c.clearRect(0,0,W,H);
+      rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
+      energy*=0.965;
+      // dot grid that lights up around the cursor, like vias on a board
+      if(energy>0.02){
+        const x0=Math.floor((mx-R)/G)*G, y0=Math.floor((my-R)/G)*G;
+        for(let x=x0;x<=mx+R;x+=G) for(let y=y0;y<=my+R;y+=G){
+          const d=Math.hypot(x-mx,y-my); if(d>R) continue;
+          const k=(1-d/R)**1.6*energy;
+          c.fillStyle = d<R*0.28 ? `rgba(255,74,28,${0.75*k})` : `rgba(17,17,17,${0.38*k})`;
+          const s=1.2+2.2*k; c.fillRect(x-s/2,y-s/2,s,s);
+        }
+        // short orthogonal "traces" from the nearest grid node toward the ring
+        const gx=Math.round(mx/G)*G, gy=Math.round(my/G)*G;
+        c.strokeStyle=`rgba(255,74,28,${0.45*energy})`; c.lineWidth=1.2;
+        c.beginPath(); c.moveTo(gx-G*2,gy); c.lineTo(gx+G*2,gy); c.moveTo(gx,gy-G*2); c.lineTo(gx,gy+G*2); c.stroke();
+      }
+      // fading trail
+      for(let i=0;i<trail.length;i++){ const p=trail[i]; p.a*=0.86; c.fillStyle=`rgba(255,74,28,${0.35*p.a*(i/trail.length)})`; c.beginPath(); c.arc(p.x,p.y,1.6+2*(i/trail.length),0,7); c.fill(); }
+      while(trail.length && trail[0].a<0.03) trail.shift();
+      // lagging focus ring
+      if(energy>0.02){ c.strokeStyle=`rgba(17,17,17,${0.55*energy})`; c.lineWidth=1.2; c.beginPath(); c.arc(rx,ry,16,0,7); c.stroke();
+        c.strokeStyle=`rgba(255,74,28,${0.7*energy})`; c.beginPath(); c.arc(rx,ry,16,now/300,now/300+1.1); c.stroke(); }
+      // click ripples
+      for(const r of ripples){ r.r+=4.5; r.a*=0.93; c.strokeStyle=`rgba(255,74,28,${0.6*r.a})`; c.lineWidth=1.5; c.beginPath(); c.arc(r.x,r.y,r.r,0,7); c.stroke(); }
+      while(ripples.length && ripples[0].a<0.03) ripples.shift();
+      if(energy>0.02 || ripples.length || trail.length) requestAnimationFrame(draw); else { c.clearRect(0,0,W,H); running=false; }
+    }
   }
 }
+
 /* ---------- routing ---------- */
 const views = ['home','experience','projects','about','contact','project-bcm','project-ocular','project-wpt','project-myco'];
 const navOf = v => v.startsWith('project-') ? 'projects' : v;
