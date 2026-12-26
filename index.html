@@ -428,7 +428,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
 }
 
 /* v4: greeting in crayon-style Caveat above Mini Maria, no photo on home */
-.hello .note{font-family:Caveat,cursive!important;font-weight:600!important;font-size:30px;line-height:1;margin:0;white-space:nowrap;color:#8FA6C6}
+.hello .note{font-family:Caveat,cursive!important;font-weight:600!important;font-size:30px;line-height:1;margin:0;white-space:nowrap}
 .hello{top:auto;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:calc(9% + 110px);transform:rotate(-4deg);transform-origin:left bottom}
 @media(max-width:600px){
   .stage{--sh:clamp(330px,98vw,470px)}
@@ -443,7 +443,10 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
 #cur-dot,#cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:70;opacity:0;transition:opacity .3s}
 html.cc-on #cur-dot,html.cc-on #cur-ring{opacity:1}
 #cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--cherry)}
-#cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgb(75 11 12 / .55);transition:opacity .3s,transform .35s var(--ease),background-color .35s,border-color .35s}
+#cur-trace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:69}
+#cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgb(75 11 12 / .55);transition:opacity .3s,transform .2s var(--ease),background-color .35s,border-color .35s}
+html.cc-on #cur-ring:not(.hot){opacity:0}
+#cur-dot{transition:opacity .3s,transform .18s var(--ease)}
 #cur-ring.hot{background:rgb(165 186 213 / .35);border-color:rgb(75 11 12 / .35)}
 body[data-v=experience] #cur-ring.hot,body[data-v=about] #cur-ring.hot{background:rgb(228 216 194 / .4)}
 body[data-v=contact] #cur-dot{background:var(--oat)}
@@ -754,7 +757,7 @@ body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color
 
 <footer><div class="wrap">© 2026 Maria Olano Arrunategui · built by hand, one pin at a time</div></footer>
 
-<div id="cur-ring" aria-hidden="true"></div><div id="cur-dot" aria-hidden="true"></div>
+<canvas id="cur-trace" aria-hidden="true"></canvas><div id="cur-ring" aria-hidden="true"></div><div id="cur-dot" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -1013,30 +1016,55 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
     setTimeout(()=>cat.remove(),1000);
   });
 }
-/* ---------- cursor: a fine dot with a softly trailing ring ---------- */
+/* ---------- cursor: a fine dot that routes fading PCB traces behind it ---------- */
 {
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion;
-  const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring');
-  if(fine && dot && ring){
+  const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring'), cv=document.getElementById('cur-trace');
+  if(fine && dot && ring && cv){
     document.documentElement.classList.add('cc');
-    let mx=-100,my=-100, rx=-100,ry=-100, shown=false, down=false, hot=false, raf=0;
+    const c=cv.getContext('2d'); let W=0,H=0,dpr=1;
+    const size=()=>{ dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0); };
+    size(); addEventListener('resize',size);
+    const G=10, LIFE=750;               // routing grid (px) and how long a trace lingers (ms)
+    let mx=-100,my=-100, shown=false, down=false, hot=false, raf=0, nodes=[], n=0;
     const hotSel='a,button,.tag,.feat,[data-full],.lb-view img,#mini';
-    addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY;
-      if(!shown){ shown=true; rx=mx; ry=my; document.documentElement.classList.add('cc-on'); }
-      const el=e.target; hot = !!(el.closest && el.closest(hotSel)) || (el.closest && el.closest('#stage') && document.getElementById('stage').style.cursor==='pointer');
-      if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
-    addEventListener('pointerdown',()=>{ down=true; },{passive:true});
-    addEventListener('pointerup',()=>{ down=false; },{passive:true});
-    document.addEventListener('mouseleave',()=>{ shown=false; document.documentElement.classList.remove('cc-on'); });
-    function loop(){
-      rx+=(mx-rx)*0.2; ry+=(my-ry)*0.2;
-      dot.style.transform=`translate(${mx}px,${my}px)`;
-      ring.style.transform=`translate(${rx}px,${ry}px) scale(${down?0.75:hot?1.7:1})`;
-      ring.classList.toggle('hot',hot);
-      if(Math.abs(mx-rx)>0.1||Math.abs(my-ry)>0.1){ raf=requestAnimationFrame(loop); } else raf=0;
+    const snap=v=>Math.round(v/G)*G;
+    function route(x,y,now){
+      const last=nodes[nodes.length-1];
+      if(!last || now-last.t>LIFE){ nodes.push({x:snap(x),y:snap(y),t:now,via:false}); return; }
+      const tx=snap(x), ty=snap(y), dx=tx-last.x, dy=ty-last.y;
+      if(!dx && !dy) return;
+      // 45-degree routing like a real board: diagonal first, then straight
+      const d=Math.min(Math.abs(dx),Math.abs(dy));
+      if(d && d!==Math.abs(dx)+Math.abs(dy)-d) nodes.push({x:last.x+Math.sign(dx)*d, y:last.y+Math.sign(dy)*d, t:now, via:false});
+      nodes.push({x:tx,y:ty,t:now,via:(++n%9===0)});
     }
-    addEventListener('pointerdown',()=>{ if(!raf) raf=requestAnimationFrame(loop); });
-    addEventListener('pointerup',()=>{ if(!raf) raf=requestAnimationFrame(loop); });
+    addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY;
+      if(!shown){ shown=true; document.documentElement.classList.add('cc-on'); }
+      const el=e.target; hot = !!(el.closest && el.closest(hotSel)) || !!(el.closest && el.closest('#stage') && document.getElementById('stage').style.cursor==='pointer');
+      route(mx,my,performance.now());
+      if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+    addEventListener('pointerdown',()=>{ down=true; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+    addEventListener('pointerup',()=>{ down=false; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+    document.addEventListener('mouseleave',()=>{ shown=false; document.documentElement.classList.remove('cc-on'); });
+    function loop(now){
+      dot.style.transform=`translate(${mx}px,${my}px) scale(${down?0.7:hot?0:1})`;
+      ring.style.transform=`translate(${mx}px,${my}px) scale(${down?0.8:1})`;
+      ring.classList.toggle('hot',hot);
+      while(nodes.length && now-nodes[0].t>LIFE) nodes.shift();
+      c.clearRect(0,0,W,H);
+      const dark=document.body.dataset.v==='contact';
+      const rgb=dark?'228,216,194':'75,11,12';
+      c.lineCap='round'; c.lineJoin='round'; c.lineWidth=1.4;
+      for(let i=1;i<nodes.length;i++){
+        const a=nodes[i-1], b=nodes[i]; if(b.t-a.t>LIFE) continue;
+        const k=1-(now-b.t)/LIFE; if(k<=0) continue;
+        c.strokeStyle=`rgba(${rgb},${(0.72*k*k).toFixed(3)})`;
+        c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke();
+        if(b.via){ c.fillStyle=`rgba(${dark?'165,186,213':'143,166,198'},${(0.8*k).toFixed(3)})`; c.beginPath(); c.arc(b.x,b.y,2.6,0,7); c.fill(); }
+      }
+      if(nodes.length) raf=requestAnimationFrame(loop); else { c.clearRect(0,0,W,H); raf=0; }
+    }
   }
 }
 
