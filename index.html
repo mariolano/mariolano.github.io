@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maria Olano Arrunategui</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a maker's notebook — confident, hand-inked, playful but tidy.
    IDEA: the site behaves like the user's own drawn circuit board; tabs are header pins.
@@ -201,7 +201,7 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 
 /* ================= THEME v3: one family (Instrument Serif) · Black Cherry · Serene Blue · Oat Milk ================= */
 :root{--cherry:#4B0B0C;--blue:#A5BAD5;--oat:#E4D8C2;--ink:#4B0B0C;--text:#4B0B0C;--soft:rgb(75 11 12 / .72);--rule:rgb(75 11 12 / .2);--line:#4B0B0C;--led:#4B0B0C;--page:#E4D8C2;
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.22,1,.36,1)}
+  --serif:"Gelasio",Georgia,"DejaVu Serif",serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{font-family:var(--serif)!important;font-weight:400!important;font-style:normal}
 b,strong,.bold,.shot figcaption b,.shot figcaption .cap,.proto3 figcaption b{font-weight:700!important}
 html{background:var(--page);overflow-x:clip}
@@ -506,6 +506,35 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
 [data-rv=pills] li{opacity:0;transform:translateY(10px) scale(.92);transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0s) + var(--i,0)*45ms)}
 [data-rv=pills].rv-in li{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){[data-rv=pills] li{opacity:1!important;transform:none!important}}
+
+/* Gelasio: a full-width serif with real weights (matches the diagrams) */
+body{-webkit-text-stroke:0!important}
+nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.wip,.done,.links span,.kgroup h4,footer,.shot figcaption,.proto3 figcaption,.tag{-webkit-text-stroke:0!important}
+nav a,.btn,.feat .go,.back{font-weight:500!important}
+h3,.feat h3,.psec h3,.kit-title{font-weight:500!important}
+.lname{letter-spacing:.12em;font-size:19px;font-weight:500!important}
+nav a{letter-spacing:.12em;font-size:14px}
+h2,.head h2.hand{letter-spacing:.04em;font-size:clamp(40px,6vw,78px)}
+.name{letter-spacing:.03em;font-size:clamp(34px,7vw,96px)}
+.headline{font-size:clamp(13px,3.5vw,44px)}
+.instr{font-size:clamp(8.5px,2.3vw,13px)}
+.ptitle{font-size:clamp(32px,4.6vw,58px)}
+.lede{font-size:21px}
+body{font-size:17.5px}
+@media(max-width:1024px){nav a{font-size:13px;letter-spacing:.1em}.lname{font-size:17px}}
+@media(max-width:600px){
+  .lname{font-size:clamp(11.5px,3.55vw,16px);letter-spacing:.08em}
+  nav a{font-size:clamp(10px,2.8vw,12.5px);letter-spacing:.05em}
+  nav{gap:0 clamp(8px,2.6vw,16px)}
+  .name{font-size:clamp(28px,9vw,44px)}
+  h2,.head h2.hand{font-size:clamp(30px,9.4vw,46px)}
+  .headline{font-size:3.6vw}
+  .instr{font-size:2.3vw;letter-spacing:.02em}
+  .ptitle{font-size:clamp(26px,8vw,38px)}
+  body{font-size:16.5px}.lede{font-size:18.5px}
+  h3{font-size:22px}
+  .avail{font-size:clamp(9.5px,2.7vw,11.5px);letter-spacing:.06em;padding:7px 12px}
+}
 </style>
 </head>
 <body>
@@ -1266,17 +1295,17 @@ if(!window.THREE){ fallback(); } else { try {
   c.strokeRect(592,575,566,165); c.beginPath(); c.arc(592,657,14,-Math.PI/2,Math.PI/2); c.stroke();
   [[395,770],[515,770]].forEach(([x,y])=>{ c.beginPath(); c.arc(x,y,46,0,7); c.stroke(); c.fillRect(x-46,y+36,92,6); });
   c.strokeRect(380,515,160,60); c.strokeRect(195,85,115,105); c.strokeRect(1095,428,100,102); c.strokeRect(400,148,105,78); c.strokeRect(415,245,90,90);
-  c.font='700 31px "Instrument Serif",Georgia,serif'; c.textAlign='center'; c.textBaseline='middle';
+  c.font='700 31px "Gelasio",Georgia,serif'; c.textAlign='center'; c.textBaseline='middle';
   const vtext=(t,x,y)=>{ c.save(); c.translate(x,y); c.rotate(-Math.PI/2); c.fillText(t,0,0); c.restore(); };
   ['SCL','SDA','AREF','GND','13','12','~11','~10','~9','8'].forEach((t,i)=>vtext(t,455+i*41.7,175));
   ['7','~6','~5','4','~3','2','TX 1','RX 0'].forEach((t,i)=>vtext(t,893+i*37.7,175));
   ['','IOREF','RESET','3V3','5V','GND','GND','VIN'].forEach((t,i)=>vtext(t,540+i*41.5,815));
   ['A0','A1','A2','A3','A4','A5'].forEach((t,i)=>vtext(t,918+i*45,815));
-  c.font='700 38px "Instrument Serif",Georgia,serif'; c.fillText('ON',1100,362);
+  c.font='700 38px "Gelasio",Georgia,serif'; c.fillText('ON',1100,362);
   c.textAlign='left';
   const fitText=(s,x,y,maxW)=>{ const w=c.measureText(s).width; if(w<=maxW){ c.fillText(s,x,y); return; } c.save(); c.translate(x,y); c.scale(maxW/w,1); c.fillText(s,0,0); c.restore(); };
-  c.font='700 39px "Instrument Serif",Georgia,serif'; c.letterSpacing='4px'; fitText('MARIA OLANO ARRUNATEGUI',624,282,540); c.letterSpacing='0px';
-  c.font='700 33px "Instrument Serif",Georgia,serif'; fitText('Computer Engineering',626,322,420); fitText('Hardware & Embedded Systems',626,358,420);
+  c.font='700 39px "Gelasio",Georgia,serif'; c.letterSpacing='4px'; fitText('MARIA OLANO ARRUNATEGUI',624,282,540); c.letterSpacing='0px';
+  c.font='700 33px "Gelasio",Georgia,serif'; fitText('Computer Engineering',626,322,420); fitText('Hardware & Embedded Systems',626,358,420);
   // mounting-hole copper rings
   holes.forEach(([x,y])=>{ c.fillStyle='#8FA6C6'; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); });
   delete c.fillText;
@@ -1290,7 +1319,7 @@ if(!window.THREE){ fallback(); } else { try {
   const pcbGeo = new T.ExtrudeGeometry(shape,{depth:TOP, bevelEnabled:false, curveSegments:32});
   { const pos=pcbGeo.attributes.position, uv=pcbGeo.attributes.uv; for(let i=0;i<pos.count;i++){ const px=pos.getX(i)/K+CX, py=-pos.getY(i)/K+CY; uv.setXY(i, px/1308, 1-py/977); } }
   const pcbTex = new T.CanvasTexture(cv); pcbTex.encoding=T.sRGBEncoding; pcbTex.minFilter=T.LinearMipmapLinearFilter; pcbTex.magFilter=T.LinearFilter; pcbTex.generateMipmaps=true;
-  if(document.fonts && document.fonts.load) document.fonts.load('30px "Instrument Serif"').then(()=>{ c.setTransform(PS,0,0,PS,0,0); paintPCB(); pcbTex.needsUpdate=true; }).catch(()=>{}); pcbTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  if(document.fonts && document.fonts.load) document.fonts.load('700 30px "Gelasio"').then(()=>{ c.setTransform(PS,0,0,PS,0,0); paintPCB(); pcbTex.needsUpdate=true; }).catch(()=>{}); pcbTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const pcbMat = std({map:pcbTex, roughness:0.42, metalness:0.05});
   const pcb = new T.Mesh(pcbGeo, [pcbMat, M.fr4]); pcb.castShadow=pcb.receiveShadow=true; board.add(pcb);
 
