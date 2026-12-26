@@ -499,6 +499,13 @@ nav a,.btn,.instr,.avail,.when,.feat .meta,.pmeta,.back,.feat .go,.bubbles li,.w
 .fmedia{padding:14px 0 14px 14px}
 .fmedia>img{max-height:none!important;padding:8px!important;border-radius:14px}
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.fmedia{padding:12px 12px 0}}
+
+/* extra reveal styles: images zoom up gently, skill pills pop in one by one */
+[data-rv=zoom]{transform:translateY(34px) scale(.95)}
+[data-rv=pills]{opacity:1;transform:none}
+[data-rv=pills] li{opacity:0;transform:translateY(10px) scale(.92);transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0s) + var(--i,0)*45ms)}
+[data-rv=pills].in li{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-rv=pills] li{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -941,6 +948,21 @@ document.querySelectorAll('.links li').forEach((el,i)=>el.style.setProperty('--d
 document.querySelectorAll('.contact .avail').forEach(el=>el.style.setProperty('--d','.12s'));
 document.querySelectorAll('.proj .pmeta').forEach(el=>el.style.setProperty('--d','.1s'));
 
+// projects: reveal each piece separately as you scroll (cards and every project page)
+document.querySelectorAll('#v-projects .feat').forEach(card=>{
+  card.dataset.rv='fade';
+  const media=card.querySelector('.fmedia'); if(media){ media.dataset.rv='left'; media.style.setProperty('--d','.05s'); }
+  [...card.querySelector('.in').children].forEach((c,i)=>{ c.dataset.rv = c.matches('ul.bubbles')?'pills':'right'; c.style.setProperty('--d',(0.1+i*0.08)+'s'); });
+});
+document.querySelectorAll('.proj .psec').forEach(sec=>{
+  sec.removeAttribute('data-rv');
+  [...sec.children].forEach(c=>{
+    if(c.classList.contains('gallery')){ [...c.children].forEach((f,i)=>{ f.dataset.rv='zoom'; f.style.setProperty('--d',(i*0.14)+'s'); }); return; }
+    c.dataset.rv = c.matches('figure,.proto3,.plogo') ? 'zoom' : c.matches('ul.bubbles') ? 'pills' : 'up';
+  });
+});
+document.querySelectorAll('.proj > .back:last-child').forEach(el=>el.dataset.rv='fade');
+document.querySelectorAll('[data-rv=pills]').forEach(ul=>[...ul.children].forEach((li,i)=>li.style.setProperty('--i',i)));
 // split headings into masked words (About heading)
 document.querySelectorAll('[data-split]').forEach(el=>{
   const words=el.textContent.trim().split(/\s+/);
