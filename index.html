@@ -21,12 +21,15 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
 .bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:14px}
 .logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:23px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo .me{width:54px;height:54px;flex:none;margin:-12px 0 -12px -6px;overflow:visible}
-.logo .me *{vector-effect:non-scaling-stroke}
-.logo .me .eye{transform-box:fill-box;transform-origin:center}
-.logo .me.blink .eye{animation:meblink .28s ease-in-out}
-@keyframes meblink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.1)}}
-@media(max-width:600px){.logo .me{width:44px;height:44px;margin:-10px 0 -10px -4px}}
+.logo .me{width:50px;height:62px;flex:none;margin:-16px 0 -16px -6px;overflow:visible}
+.logo .me .hand{transform-box:view-box;transform-origin:25px 196px;animation:mewave 5s ease-in-out infinite}
+@keyframes mewave{0%,24%,100%{transform:rotate(0)}4%,12%{transform:rotate(-14deg)}8%,16%{transform:rotate(10deg)}20%{transform:rotate(-6deg)}}
+.logo .me .shut{opacity:0;animation:meblink 3.7s steps(1,end) infinite}
+@keyframes meblink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}
+.logo .me.blink .shut{animation:meblink1 .25s steps(1,end)}
+@keyframes meblink1{0%{opacity:1}100%{opacity:0}}
+@media(max-width:600px){.logo .me{width:42px;height:52px;margin:-12px 0 -12px -4px}}
+@media(prefers-reduced-motion:reduce){.logo .me .hand,.logo .me .shut{animation:none}}
 
 @keyframes blink{0%,60%{opacity:1}70%,90%{opacity:.15}}
 nav{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:2px;background:var(--line);border:2px solid var(--line);border-radius:4px;overflow:hidden}
@@ -206,22 +209,10 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="logo" href="#home"><svg class="me" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-<path d="M14 56 C10 42 10 26 15 18 C20 9 40 7 47 16 C52 23 52 40 49 56" fill="#fff"/>
-<path d="M22 46 C22 50 21 52 19 54 M40 46 C40 50 41 52 43 54"/>
-<path d="M17 60 C19 54 25 52 31 52 C37 52 43 54 45 60" fill="#fff"/>
-<path d="M24 55.5 C28 57.5 34 57.5 38 55.5"/>
-<path d="M18 30 C17 42 23 49 31 49 C39 49 45 42 44 30" fill="#fff"/>
-<path d="M17 33 C16 20 23 14 31 14 C39 14 46 20 45 33 C44 29 43 27 41.5 26 C40 24 37 22 31 22 C25 22 22 24 20.5 26 C19 27 18 29 17 33Z" fill="#fff"/>
-<path d="M26 22.4 C25.6 25 25.2 27 24.6 28.6 M33.5 22.2 C33.8 24.8 33.6 27 33 28.8"/>
-<path d="M21 18.5 C22 17.4 23 16.8 24 16.6 M38.5 16.8 C39.6 17.2 40.4 17.8 41 18.6"/>
-<path d="M30 12.5 C30.5 11.6 31.2 11.4 31.6 11.6"/>
-<rect x="20.5" y="31" width="8.6" height="6.4" rx="1.4"/>
-<rect x="32.9" y="31" width="8.6" height="6.4" rx="1.4"/>
-<path d="M29.1 33.4 C30.4 32.7 31.6 32.7 32.9 33.4 M20.5 33 L18.4 32.4 M41.5 33 L43.6 32.4"/>
-<ellipse class="eye" cx="25" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
-<ellipse class="eye" cx="37" cy="34.3" rx="1" ry="1.5" fill="#111" stroke="none"/>
-<path d="M29.2 42.2 C30.4 43.3 31.6 43.3 32.8 42.2"/>
+  <a class="logo" href="#home"><svg class="me" viewBox="0 0 242 300" aria-hidden="true">
+<image href="img/girl-base.png" width="242" height="300"/>
+<g class="hand"><image href="img/girl-hand.png" width="242" height="300"/></g>
+<g class="shut" fill="#fff" stroke="#000" stroke-width="3.6" stroke-linecap="round"><circle cx="65.1" cy="140" r="14" stroke="none"/><circle cx="145.6" cy="145.1" r="14" stroke="none"/><path d="M54 139 Q65.1 147 76.2 139" fill="none"/><path d="M134.5 144 Q145.6 152 156.7 144" fill="none"/></g>
 </svg>Maria Olano Arrunategui</a>
   <nav aria-label="Main menu" id="menu">
     <a href="#home">Main menu</a>
