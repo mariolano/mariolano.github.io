@@ -1016,7 +1016,7 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
     setTimeout(()=>cat.remove(),1000);
   });
 }
-/* ---------- cursor: a fine dot that routes fading PCB traces behind it ---------- */
+/* ---------- cursor: a little dot that leaves twinkling sparkles ---------- */
 {
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion;
   const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring'), cv=document.getElementById('cur-trace');
@@ -1025,45 +1025,45 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
     const c=cv.getContext('2d'); let W=0,H=0,dpr=1;
     const size=()=>{ dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0); };
     size(); addEventListener('resize',size);
-    const G=10, LIFE=750;               // routing grid (px) and how long a trace lingers (ms)
-    let mx=-100,my=-100, shown=false, down=false, hot=false, raf=0, nodes=[], n=0;
+    const LIFE=950, GAP=20;               // sparkle lifetime (ms) and spacing along the path (px)
+    let mx=-100,my=-100, lx=null,ly=null, shown=false, down=false, hot=false, raf=0, parts=[], n=0;
     const hotSel='a,button,.tag,.feat,[data-full],.lb-view img,#mini';
-    const snap=v=>Math.round(v/G)*G;
-    function route(x,y,now){
-      const last=nodes[nodes.length-1];
-      if(!last || now-last.t>LIFE){ nodes.push({x:snap(x),y:snap(y),t:now,via:false}); return; }
-      const tx=snap(x), ty=snap(y), dx=tx-last.x, dy=ty-last.y;
-      if(!dx && !dy) return;
-      // 45-degree routing like a real board: diagonal first, then straight
-      const d=Math.min(Math.abs(dx),Math.abs(dy));
-      if(d && d!==Math.abs(dx)+Math.abs(dy)-d) nodes.push({x:last.x+Math.sign(dx)*d, y:last.y+Math.sign(dy)*d, t:now, via:false});
-      nodes.push({x:tx,y:ty,t:now,via:(++n%9===0)});
-    }
+    function palette(){ const v=document.body.dataset.v;
+      if(v==='contact') return ['228,216,194','165,186,213'];
+      if(v==='experience'||v==='about') return ['75,11,12','228,216,194'];
+      return ['75,11,12','143,166,198']; }
+    function spawn(x,y,now,big){ const cols=palette();
+      parts.push({x:x+(Math.random()-.5)*8, y:y+(Math.random()-.5)*8, vx:(Math.random()-.5)*0.04, vy:0.012+Math.random()*0.03,
+        t:now, s:(big?8:5)+Math.random()*(big?4:3), r:Math.random()*Math.PI, col:cols[(n++)%2]}); }
     addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY;
       if(!shown){ shown=true; document.documentElement.classList.add('cc-on'); }
       const el=e.target; hot = !!(el.closest && el.closest(hotSel)) || !!(el.closest && el.closest('#stage') && document.getElementById('stage').style.cursor==='pointer');
-      route(mx,my,performance.now());
+      if(lx===null){ lx=mx; ly=my; }
+      const d=Math.hypot(mx-lx,my-ly);
+      if(d>=GAP){ spawn(mx,my,performance.now(),false); lx=mx; ly=my; }
       if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
-    addEventListener('pointerdown',()=>{ down=true; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+    addEventListener('pointerdown',e=>{ down=true; if(e.pointerType==='mouse'){ const now=performance.now(); for(let i=0;i<5;i++) spawn(mx,my,now,true); } if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
     addEventListener('pointerup',()=>{ down=false; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
     document.addEventListener('mouseleave',()=>{ shown=false; document.documentElement.classList.remove('cc-on'); });
+    function star(x,y,s,rot){ // soft four-point sparkle
+      c.save(); c.translate(x,y); c.rotate(rot); c.beginPath();
+      c.moveTo(0,-s); c.quadraticCurveTo(0,0,s,0); c.quadraticCurveTo(0,0,0,s); c.quadraticCurveTo(0,0,-s,0); c.quadraticCurveTo(0,0,0,-s);
+      c.fill(); c.restore(); }
+    let prev=performance.now();
     function loop(now){
+      const dt=Math.min(40,now-prev); prev=now;
       dot.style.transform=`translate(${mx}px,${my}px) scale(${down?0.7:hot?0:1})`;
       ring.style.transform=`translate(${mx}px,${my}px) scale(${down?0.8:1})`;
       ring.classList.toggle('hot',hot);
-      while(nodes.length && now-nodes[0].t>LIFE) nodes.shift();
       c.clearRect(0,0,W,H);
-      const dark=document.body.dataset.v==='contact';
-      const rgb=dark?'228,216,194':'75,11,12';
-      c.lineCap='round'; c.lineJoin='round'; c.lineWidth=1.4;
-      for(let i=1;i<nodes.length;i++){
-        const a=nodes[i-1], b=nodes[i]; if(b.t-a.t>LIFE) continue;
-        const k=1-(now-b.t)/LIFE; if(k<=0) continue;
-        c.strokeStyle=`rgba(${rgb},${(0.72*k*k).toFixed(3)})`;
-        c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke();
-        if(b.via){ c.fillStyle=`rgba(${dark?'165,186,213':'143,166,198'},${(0.8*k).toFixed(3)})`; c.beginPath(); c.arc(b.x,b.y,2.6,0,7); c.fill(); }
+      parts=parts.filter(p=>now-p.t<LIFE);
+      for(const p of parts){
+        const age=(now-p.t)/LIFE, pop=age<0.25? age/0.25 : 1-(age-0.25)/0.75;   // grow in, then shrink away
+        p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=0.002*dt;
+        c.fillStyle=`rgba(${p.col},${(0.9*pop).toFixed(3)})`;
+        star(p.x,p.y,p.s*(0.4+0.6*pop),p.r);
       }
-      if(nodes.length) raf=requestAnimationFrame(loop); else { c.clearRect(0,0,W,H); raf=0; }
+      if(parts.length || down) raf=requestAnimationFrame(loop); else { c.clearRect(0,0,W,H); raf=0; }
     }
   }
 }
