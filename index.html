@@ -576,7 +576,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
   <p class="pmeta"><b>Generate Product Development Studio — Electrical Engineering Member</b><span>2026</span><span class="done"><i></i>Completed — Functional Prototype</span></p>
 
   <section class="psec">
-    <a class="plogo" href="https://mycsology.com/" target="_blank" rel="noopener"><img src="img/myco-logo.png" width="700" height="175" alt="Mycsology Foods logo"></a>
+    <a class="plogo" href="https://mycsology.com/" target="_blank" rel="noopener"><img src="img/myco-logo.png?v=2" width="700" height="177" alt="Mycsology Foods logo"></a>
     <p><a href="https://mycsology.com/" target="_blank" rel="noopener">Mycsology Foods</a> is a food biotechnology startup developing nutrient-dense ingredients through solid-state fermentation and a recipient of a 2025 NASA STTR Phase I award supporting food production research for future space missions. Through Generate Product Development Studio, our team developed an automated benchtop fermentation chamber integrating environmental sensing, heating, cooling, airflow control, and motorized mixing to maintain consistent conditions throughout the 48–72-hour fermentation cycle.</p>
   </section>
 
@@ -914,9 +914,9 @@ function twStart(el){
   const step=()=>{
     const i=++el._i; typed.textContent=full.slice(0,i); ghost.textContent=full.slice(i);
     if(i>=full.length){ el._t=setTimeout(()=>cur&&cur.classList.add('gone'),900); el._t2=setTimeout(()=>cur&&cur.remove(),1400); return; }
-    const ch=full[i-1]; el._t=setTimeout(step, ch==='.'?620 : ch===' '?70 : 42+Math.random()*38);
+    const ch=full[i-1]; el._t=setTimeout(step, (ch==='.' && i<full.length)?240 : 22);   // whole line ≈1.4 s
   };
-  el._t=setTimeout(step,350);
+  el._t=setTimeout(step,80);
 }
 
 const io=new IntersectionObserver(entries=>{
@@ -929,11 +929,19 @@ const io=new IntersectionObserver(entries=>{
   });
 },{threshold:.18, rootMargin:'0px 0px -8% 0px'});
 
+const ioType=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(!en.isIntersecting) return; const el=en.target; ioType.unobserve(el);
+    const go=()=>{ if(el._go) return; el._go=true; removeEventListener('scroll',go); clearTimeout(el._wait); twStart(el); el.classList.add('in'); };
+    el._go=false;
+    if(scrollY>2) go(); else { addEventListener('scroll',go,{passive:true,once:true}); el._wait=setTimeout(go,4000); } // types as you scroll; never stays blank
+  });
+},{threshold:1, rootMargin:'0px 0px -12% 0px'});
 function armView(view){
   view.querySelectorAll('[data-rv]').forEach(el=>{
     el.classList.remove('in');
-    if(el.dataset.rv==='type') twReset(el);
-    io.unobserve(el); io.observe(el);
+    io.unobserve(el); ioType.unobserve(el);
+    if(el.dataset.rv==='type'){ clearTimeout(el._wait); el._go=true; twReset(el); ioType.observe(el); return; }
+    io.observe(el);
   });
 }
 
@@ -1125,16 +1133,16 @@ if(!window.THREE){ fallback(); } else { try {
   // materials
   const std = (o)=>{ const m=new T.MeshStandardMaterial(o); if(o.color!==undefined) m.color.convertSRGBToLinear(); if(o.emissive!==undefined) m.emissive.convertSRGBToLinear(); return m; };
   const M = {
-    plastic: std({color:0x8FA6C6, roughness:0.6, metalness:0}),
-    epoxy:   std({color:0x8FA6C6, roughness:0.45, metalness:0}),
-    hole:    std({color:0x4B0B0C, roughness:0.95}),
+    plastic: std({color:0x4B0B0C, roughness:0.6, metalness:0}),
+    epoxy:   std({color:0x4B0B0C, roughness:0.45, metalness:0}),
+    hole:    std({color:0x8FA6C6, roughness:0.95}),
     silver:  std({color:0xE4D8C2, roughness:0.35, metalness:0.3}),
     tin:     std({color:0xE4D8C2, roughness:0.4, metalness:0.25}),
     gold:    std({color:0xE4D8C2, roughness:0.35, metalness:0.3}),
     fr4:     std({color:0xE4D8C2, roughness:0.8}),
     white:   std({color:0xE4D8C2, roughness:0.5}),
     tan:     std({color:0xE4D8C2, roughness:0.55}),
-    capSleeve: std({color:0x8FA6C6, roughness:0.45}),
+    capSleeve: std({color:0x4B0B0C, roughness:0.45}),
     grey:    std({color:0xE4D8C2, roughness:0.5})
   };
   const shad = o=>{ o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }); return o; };
@@ -1204,8 +1212,8 @@ if(!window.THREE){ fallback(); } else { try {
   // USB-A receptacle (stamped steel shell, dark tongue, spring tabs)
   { const r=rect(42,222,293,413), g=new T.Group(), h=0.72, th=0.035, L=r.w, W=r.h;
     const steel=std({color:0xE4D8C2, roughness:0.35, metalness:0.3});
-    const inner=std({color:0x4B0B0C, roughness:0.85});
-    const tongueM=std({color:0x8FA6C6, roughness:0.55});
+    const inner=std({color:0x8FA6C6, roughness:0.85});
+    const tongueM=std({color:0x4B0B0C, roughness:0.55});
     const x0=r.ax, x1=r.bx, cx=r.cx, cy=r.cy;
     // shell walls
     g.add(mesh(new T.BoxGeometry(L,W,th), steel, cx, cy, h-th/2));
@@ -1259,7 +1267,7 @@ if(!window.THREE){ fallback(); } else { try {
   // DIP-28 microcontroller with bent legs and engraved top
   { const r=rect(600,604,1150,711), g=new T.Group(), h=0.32, lift=0.12;
     const tcv=document.createElement('canvas'); tcv.width=1100; tcv.height=214; const t=tcv.getContext('2d');
-    t.fillStyle='#A5BAD5'; t.fillRect(0,0,1100,214);
+    t.fillStyle='#4B0B0C'; t.fillRect(0,0,1100,214);
     const topTex=new T.CanvasTexture(tcv); topTex.encoding=T.sRGBEncoding;
     const topM=std({map:topTex, roughness:0.45});
     g.add(mesh(new T.BoxGeometry(r.w,r.h,h), [M.epoxy,M.epoxy,M.epoxy,M.epoxy,topM,M.epoxy], r.cx, r.cy, lift+h/2));
@@ -1296,7 +1304,7 @@ if(!window.THREE){ fallback(); } else { try {
     [-1,1].forEach(s=>g.add(mesh(horiz?new T.BoxGeometry(L*0.2,W*1.02,h*1.05):new T.BoxGeometry(W*1.02,L*0.2,h*1.05), M.tin, r.cx+(horiz?s*L*0.4:0), r.cy+(horiz?0:s*L*0.4), h/2+0.005)));
     addPart(g,TOP,10+(i%4)*0.5); });
   // electrolytic capacitors
-  const lidCv=document.createElement('canvas'); lidCv.width=lidCv.height=256; { const t=lidCv.getContext('2d'); t.fillStyle='#E4D8C2'; t.fillRect(0,0,256,256); t.strokeStyle='#A5BAD5'; t.lineWidth=10; t.beginPath(); t.moveTo(128,40); t.lineTo(128,216); t.moveTo(40,128); t.lineTo(216,128); t.stroke(); }
+  const lidCv=document.createElement('canvas'); lidCv.width=lidCv.height=256; { const t=lidCv.getContext('2d'); t.fillStyle='#E4D8C2'; t.fillRect(0,0,256,256); t.strokeStyle='#4B0B0C'; t.lineWidth=10; t.beginPath(); t.moveTo(128,40); t.lineTo(128,216); t.moveTo(40,128); t.lineTo(216,128); t.stroke(); }
   const lidTex=new T.CanvasTexture(lidCv); lidTex.encoding=T.sRGBEncoding; const lidM=std({map:lidTex, metalness:0.2, roughness:0.45});
   [[395,770],[515,770]].forEach(([x,y],i)=>{
     const [a,b]=P(x,y), g=new T.Group(), H=0.95, R=0.38;
@@ -1316,17 +1324,17 @@ if(!window.THREE){ fallback(); } else { try {
     const k=mesh(new T.CylinderGeometry(0.3,0.32,0.2,40), M.plastic, r.cx, r.cy, 0.36); k.rotation.x=Math.PI/2; g.add(k);
     link(addPart(g,TOP,15),'about',r.cx,r.cy,0.55,r.w,r.h,0.5); }
   // male ICSP / jumper headers
-  function posts(cx,cy,cols,rows,gap,delay){ const g=new T.Group(); const [a0,b0]=P(cx,cy), sp=gap*K;
-    g.add(mesh(new T.BoxGeometry(cols*sp,rows*sp,0.25), M.plastic, a0+(cols-1)*sp/2, b0-(rows-1)*sp/2, 0.125));
-    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++) g.add(mesh(new T.BoxGeometry(0.065,0.065,0.85), M.gold, a0+i*sp, b0-j*sp, 0.42));
+  function posts(x1,y1,x2,y2,cols,rows,delay){ const g=new T.Group(); const r=rect(x1+5,y1+5,x2-5,y2-5);
+    g.add(mesh(new T.BoxGeometry(r.w,r.h,0.25), M.plastic, r.cx, r.cy, 0.125));
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++) g.add(mesh(new T.BoxGeometry(0.065,0.065,0.6), M.gold, r.ax+r.w*(i+.5)/cols, r.ay-r.h*(j+.5)/rows, 0.3));
     addPart(g,TOP,delay); }
-  posts(420,170,3,2,36,16); posts(442,268,2,2,40,16); posts(1125,445,2,3,40,16);
+  posts(400,148,505,226,3,2,16); posts(415,245,505,335,2,2,16); posts(1095,428,1195,530,2,3,16);
   // mounting-hole plating
   holes.forEach(([x,y])=>{ const [a,b]=P(x,y); const r=mesh(new T.RingGeometry(0.17,0.29,40), M.tin, a,b,TOP+0.002); board.add(r); });
   // power LED
-  const ledM = std({color:0x8FA6C6, emissive:0x8FA6C6, emissiveIntensity:1.2, roughness:0.2});
+  const ledM = std({color:0x4B0B0C, emissive:0x4B0B0C, emissiveIntensity:1.2, roughness:0.2});
   const ledG=new T.Group(); { const [a,b]=P(1043,359); ledG.add(mesh(new T.BoxGeometry(0.26,0.14,0.1), M.white, a,b,0.05)); const lens=mesh(new T.BoxGeometry(0.16,0.12,0.06), ledM, a,b,0.12); ledG.add(lens); }
-  const glow = new T.PointLight(0x8FA6C6, 0.8, 1.6); { const [a,b]=P(1043,359); glow.position.set(a,b,0.35); } ledG.add(glow);
+  const glow = new T.PointLight(0x4B0B0C, 0.8, 1.6); { const [a,b]=P(1043,359); glow.position.set(a,b,0.35); } ledG.add(glow);
   addPart(ledG,TOP,17);
 
   // sizing
