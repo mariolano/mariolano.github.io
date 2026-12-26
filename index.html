@@ -477,6 +477,13 @@ body[data-v=contact]{--gm:rgb(228 216 194 / .07);--gM:rgb(165 186 213 / .22)}
 header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter:blur(8px)}
 
 @media(max-width:360px){.hslot{width:62px!important;height:77px!important}.hslot .mini{width:62px;height:77px}}
+
+/* project cards: status pill sits above the image on the left */
+.fmedia{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:18px 0 18px 18px;min-width:0}
+.fmedia>img,.fmedia>.cardvid{margin:0!important;width:100%!important;align-self:stretch}
+.fmedia>.cardvid{flex:1;height:auto!important}
+.fmedia>.wip,.fmedia>.done{flex:none}
+@media(max-width:760px){.fmedia{padding:14px 14px 0}}
 </style>
 </head>
 <body>
@@ -524,7 +531,7 @@ header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter
 <section class="view" id="v-projects"><div class="wrap page">
   <div class="head"><h2>Projects</h2></div>
   <a class="feat" href="#project-bcm">
-    <img src="img/block.png" alt="System block diagram of the Driver-Interface ECU and Body Control Module linked by CAN" loading="lazy">
+    <div class="fmedia"><img src="img/block.png" alt="System block diagram of the Driver-Interface ECU and Body Control Module linked by CAN" loading="lazy"></div>
     <div class="in">
       <h3>Body Control Module (BCM) &amp; Driver-Interface ECU</h3>
       <p class="meta">actnano Inc. · 2026</p>
@@ -534,9 +541,8 @@ header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter
     </div>
   </a>
   <a class="feat" href="#project-myco">
-    <video class="cardvid" muted loop playsinline preload="metadata" poster="img/myco-demo-poster.jpg" aria-label="CAD rendering of the automated fermentation chamber" width="1280" height="814"><source src="img/myco-demo.mp4" type="video/mp4"></video>
+    <div class="fmedia"><span class="done"><i></i>Completed — Functional Prototype</span><video class="cardvid" muted loop playsinline preload="metadata" poster="img/myco-demo-poster.jpg" aria-label="CAD rendering of the automated fermentation chamber" width="1280" height="814"><source src="img/myco-demo.mp4" type="video/mp4"></video></div>
     <div class="in">
-      <span class="done"><i></i>Completed — Functional Prototype</span>
       <h3>Mycsology Foods — Automated Fermentation Chamber</h3>
       <p class="meta">Generate Product Development Studio · 2026</p>
       <p>Mycsology Foods is a food biotechnology startup developing nutrient-dense ingredients through solid-state fermentation and a recipient of a 2025 NASA STTR Phase I award supporting food production research for future space missions. Through Generate Product Development Studio, our team developed an automated benchtop fermentation chamber integrating environmental sensing, heating, cooling, airflow control, and motorized mixing to maintain consistent conditions throughout the 48–72-hour fermentation cycle.</p>
@@ -545,9 +551,8 @@ header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter
     </div>
   </a>
   <a class="feat" href="#project-ocular">
-    <img src="img/oc-block.png" alt="System block diagram of the nRF54L15-based ocular telemetry platform" loading="lazy">
+    <div class="fmedia"><span class="wip"><i></i>Research in progress</span><img src="img/oc-block.png" alt="System block diagram of the nRF54L15-based ocular telemetry platform" loading="lazy"></div>
     <div class="in">
-      <span class="wip"><i></i>Research in progress</span>
       <h3>Ocular Telemetry PCB</h3>
       <p class="meta">Vahabikashi Lab · 2026</p>
       <p>Designed a compact ocular telemetry PCB platform for continuous intraocular-pressure monitoring, progressing from a 4-layer ESP32-C3 design to an 8-layer nRF54L15-based system. The hardware integrates dual I²C pressure sensors, BLE communication, RF matching, and low-power power-management design. The latest revision incorporates high-density BGA routing, controlled-impedance signal traces, multilayer power distribution, and SWD/UART debugging interfaces.</p>
@@ -556,9 +561,8 @@ header{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter
     </div>
   </a>
   <a class="feat" href="#project-wpt">
-    <img src="img/wpt-flow.png" alt="Wireless power transfer workflow: function generator, Tx coil, wireless link, Rx coil, rectifier, voltage regulator, patch electronics" loading="lazy">
+    <div class="fmedia"><span class="wip"><i></i>Research in progress</span><img src="img/wpt-flow.png" alt="Wireless power transfer workflow: function generator, Tx coil, wireless link, Rx coil, rectifier, voltage regulator, patch electronics" loading="lazy"></div>
     <div class="in">
-      <span class="wip"><i></i>Research in progress</span>
       <h3>Wireless Power Transfer for a Battery-Free Cardiac Patch</h3>
       <p class="meta">Vahabikashi Lab · 2026</p>
       <p>Biodegradable cardiac patches need electrical stimulation, but powering thin implants without batteries or wires remains a challenge. This project focuses on developing a 13.56 MHz inductive wireless power transfer (WPT) system that transfers energy from an external transmitter (Tx) to a subdermal receiver (Rx). The main engineering challenge is maintaining reliable power delivery across tissue-depth distances while minimizing receiver size.</p>
