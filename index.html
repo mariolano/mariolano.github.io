@@ -198,8 +198,6 @@ footer{border-top:2px solid var(--line);padding-block:20px;font-size:14px;color:
 @keyframes catpop{0%{transform:scale(.3) translateY(8px);opacity:0}15%{transform:scale(1.08);opacity:.7}28%{transform:scale(1)}45%{transform:rotate(-5deg)}62%{transform:rotate(4deg)}75%{transform:rotate(0);opacity:.7}100%{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.clickcat{animation:catfade 1s linear forwards}@keyframes catfade{0%,70%{opacity:.7}100%{opacity:0}}}
 /* cursor field: PCB-style dot grid + trace ring that follow the pointer */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-@media(hover:none),(prefers-reduced-motion:reduce){#fx{display:none}}
 
 /* ================= THEME v3: one family (Instrument Serif) · Black Cherry · Serene Blue · Oat Milk ================= */
 :root{--cherry:#4B0B0C;--blue:#A5BAD5;--oat:#E4D8C2;--ink:#4B0B0C;--text:#4B0B0C;--soft:rgb(75 11 12 / .72);--rule:rgb(75 11 12 / .2);--line:#4B0B0C;--led:#4B0B0C;--page:#E4D8C2;
@@ -430,7 +428,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
 }
 
 /* v4: greeting in crayon-style Caveat above Mini Maria, no photo on home */
-.hello .note{font-family:Caveat,cursive!important;font-weight:600!important;font-size:30px;line-height:1;margin:0;white-space:nowrap}
+.hello .note{font-family:Caveat,cursive!important;font-weight:600!important;font-size:30px;line-height:1;margin:0;white-space:nowrap;color:#8FA6C6}
 .hello{top:auto;left:max(8px,calc(50% - min(var(--sh) * .47, 38%) - 78px));bottom:calc(9% + 110px);transform:rotate(-4deg);transform-origin:left bottom}
 @media(max-width:600px){
   .stage{--sh:clamp(330px,98vw,470px)}
@@ -440,6 +438,18 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
   .hello .note{font-size:24px}
   .hslot{left:10px;bottom:3%}
 }
+
+/* elegant cursor (fine pointers only) */
+#cur-dot,#cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:70;opacity:0;transition:opacity .3s}
+html.cc-on #cur-dot,html.cc-on #cur-ring{opacity:1}
+#cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--cherry)}
+#cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgb(75 11 12 / .55);transition:opacity .3s,transform .35s var(--ease),background-color .35s,border-color .35s}
+#cur-ring.hot{background:rgb(165 186 213 / .35);border-color:rgb(75 11 12 / .35)}
+body[data-v=experience] #cur-ring.hot,body[data-v=about] #cur-ring.hot{background:rgb(228 216 194 / .4)}
+body[data-v=contact] #cur-dot{background:var(--oat)}
+body[data-v=contact] #cur-ring{border-color:rgb(228 216 194 / .6)}
+body[data-v=contact] #cur-ring.hot{background:rgb(165 186 213 / .3);border-color:rgb(228 216 194 / .4)}
+@media (hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
 </style>
 </head>
 <body>
@@ -744,7 +754,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;transit
 
 <footer><div class="wrap">© 2026 Maria Olano Arrunategui · built by hand, one pin at a time</div></footer>
 
-<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cur-ring" aria-hidden="true"></div><div id="cur-dot" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -1003,49 +1013,30 @@ addEventListener('resize',()=>{ tlUpdate(); plxUpdate(); });
     setTimeout(()=>cat.remove(),1000);
   });
 }
-/* ---------- cursor effect ---------- */
+/* ---------- cursor: a fine dot with a softly trailing ring ---------- */
 {
-  const fx=document.getElementById('fx');
-  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(fx && fine){
-    const c=fx.getContext('2d'); let W=0,H=0,dpr=1;
-    const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*dpr;fx.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);};
-    size(); addEventListener('resize',size);
-    const G=22, R=150;                       // grid pitch and reveal radius (px)
-    let mx=-999,my=-999, rx=-999,ry=-999, energy=0, last=0, running=false;
-    const ripples=[], trail=[];
-    addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY; if(rx<-500){rx=mx;ry=my;} energy=1; trail.push({x:mx,y:my,a:1}); if(trail.length>14) trail.shift(); kick(); },{passive:true});
-    document.addEventListener('mouseleave',()=>{ energy=0; });
-    function kick(){ if(!running){ running=true; requestAnimationFrame(draw); } }
-    function draw(now){
-      c.clearRect(0,0,W,H);
-      rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
-      energy*=0.965;
-      // dot grid that lights up around the cursor, like vias on a board
-      if(energy>0.02){
-        const x0=Math.floor((mx-R)/G)*G, y0=Math.floor((my-R)/G)*G;
-        for(let x=x0;x<=mx+R;x+=G) for(let y=y0;y<=my+R;y+=G){
-          const d=Math.hypot(x-mx,y-my); if(d>R) continue;
-          const k=(1-d/R)**1.6*energy;
-          const dk=document.body.dataset.v==='contact'; c.fillStyle = d<R*0.28 ? (dk?`rgba(228,216,194,${0.8*k})`:`rgba(75,11,12,${0.7*k})`) : `rgba(${dk?'165,186,213':(document.body.dataset.v==='experience'||document.body.dataset.v==='about')?'228,216,194':'110,135,170'},${0.6*k})`;
-          const s=1.2+2.2*k; c.fillRect(x-s/2,y-s/2,s,s);
-        }
-        // short orthogonal "traces" from the nearest grid node toward the ring
-        const gx=Math.round(mx/G)*G, gy=Math.round(my/G)*G;
-        c.strokeStyle=document.body.dataset.v==='contact'?`rgba(165,186,213,${0.55*energy})`:`rgba(165,186,213,${0.75*energy})`; c.lineWidth=1.2;
-        c.beginPath(); c.moveTo(gx-G*2,gy); c.lineTo(gx+G*2,gy); c.moveTo(gx,gy-G*2); c.lineTo(gx,gy+G*2); c.stroke();
-      }
-      // fading trail
-      for(let i=0;i<trail.length;i++){ const p=trail[i]; p.a*=0.86; c.fillStyle=document.body.dataset.v==='contact'?`rgba(228,216,194,${0.4*p.a*(i/trail.length)})`:`rgba(75,11,12,${0.32*p.a*(i/trail.length)})`; c.beginPath(); c.arc(p.x,p.y,1.6+2*(i/trail.length),0,7); c.fill(); }
-      while(trail.length && trail[0].a<0.03) trail.shift();
-      // lagging focus ring
-      if(energy>0.02){ const dk2=document.body.dataset.v==='contact'; c.strokeStyle=dk2?`rgba(228,216,194,${0.55*energy})`:`rgba(75,11,12,${0.5*energy})`; c.lineWidth=1.2; c.beginPath(); c.arc(rx,ry,16,0,7); c.stroke();
-        c.strokeStyle=`rgba(165,186,213,${0.95*energy})`; c.lineWidth=2; c.beginPath(); c.arc(rx,ry,16,now/300,now/300+1.1); c.stroke(); }
-      // click ripples
-      for(const r of ripples){ r.r+=4.5; r.a*=0.93; c.strokeStyle=`rgba(255,74,28,${0.6*r.a})`; c.lineWidth=1.5; c.beginPath(); c.arc(r.x,r.y,r.r,0,7); c.stroke(); }
-      while(ripples.length && ripples[0].a<0.03) ripples.shift();
-      if(energy>0.02 || ripples.length || trail.length) requestAnimationFrame(draw); else { c.clearRect(0,0,W,H); running=false; }
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion;
+  const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring');
+  if(fine && dot && ring){
+    document.documentElement.classList.add('cc');
+    let mx=-100,my=-100, rx=-100,ry=-100, shown=false, down=false, hot=false, raf=0;
+    const hotSel='a,button,.tag,.feat,[data-full],.lb-view img,#mini';
+    addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; mx=e.clientX; my=e.clientY;
+      if(!shown){ shown=true; rx=mx; ry=my; document.documentElement.classList.add('cc-on'); }
+      const el=e.target; hot = !!(el.closest && el.closest(hotSel)) || (el.closest && el.closest('#stage') && document.getElementById('stage').style.cursor==='pointer');
+      if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+    addEventListener('pointerdown',()=>{ down=true; },{passive:true});
+    addEventListener('pointerup',()=>{ down=false; },{passive:true});
+    document.addEventListener('mouseleave',()=>{ shown=false; document.documentElement.classList.remove('cc-on'); });
+    function loop(){
+      rx+=(mx-rx)*0.2; ry+=(my-ry)*0.2;
+      dot.style.transform=`translate(${mx}px,${my}px)`;
+      ring.style.transform=`translate(${rx}px,${ry}px) scale(${down?0.75:hot?1.7:1})`;
+      ring.classList.toggle('hot',hot);
+      if(Math.abs(mx-rx)>0.1||Math.abs(my-ry)>0.1){ raf=requestAnimationFrame(loop); } else raf=0;
     }
+    addEventListener('pointerdown',()=>{ if(!raf) raf=requestAnimationFrame(loop); });
+    addEventListener('pointerup',()=>{ if(!raf) raf=requestAnimationFrame(loop); });
   }
 }
 
