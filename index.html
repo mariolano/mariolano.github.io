@@ -650,6 +650,10 @@ h1,h2,h3,.ptitle,.where{overflow-wrap:break-word}
 @media(max-width:600px){.tl{--tlx:8px}}
 /* status pill no longer pushes the image off centre */
 .fmedia:has(> .wip)::after,.fmedia:has(> .done)::after{content:"";display:block;height:26px;flex:none}
+
+/* wider project overview cards with more room for the description */
+#v-projects .wrap{max-width:1560px;padding-inline:max(3vw,16px)}
+@media(min-width:901px){.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.feat .in{padding:28px 34px 30px}}
 </style>
 </head>
 <body>
