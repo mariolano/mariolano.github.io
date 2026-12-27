@@ -1372,7 +1372,7 @@ if(!window.THREE){ fallback(); } else { try {
     silver:  std({color:0xE4D8C2, roughness:0.35, metalness:0.3}),
     tin:     std({color:0xE4D8C2, roughness:0.4, metalness:0.25}),
     gold:    std({color:0xE4D8C2, roughness:0.35, metalness:0.3}),
-    fr4:     std({color:0xE4D8C2, roughness:0.8}),
+    fr4:     std({color:0xA5BCD6, roughness:0.8}),
     white:   std({color:0xE4D8C2, roughness:0.5}),
     tan:     std({color:0xE4D8C2, roughness:0.55}),
     capSleeve: std({color:0x4B0B0C, roughness:0.45}),
@@ -1399,13 +1399,13 @@ if(!window.THREE){ fallback(); } else { try {
   const c = cv.getContext('2d'); c.scale(PS,PS);
   const holes = [[365,128],[330,858],[1192,770],[1163,368]];
   function paintPCB(){
-  c.fillStyle = '#E4D8C2'; c.fillRect(0,0,1308,977);
+  c.fillStyle = '#A5BCD6'; c.fillRect(0,0,1308,977);
   for(let i=0;i<9000;i++){ c.fillStyle = `rgba(75,11,12,${Math.random()*0.035})`; c.fillRect(Math.random()*1308, Math.random()*977, 2, 2); }
   c.lineCap='round'; c.lineJoin='round';
-  const trace=(pts,w=4)=>{ c.strokeStyle='#8FA6C6'; c.lineWidth=w; c.beginPath(); pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); };
-  const via=(x,y)=>{ c.fillStyle='#8FA6C6'; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); c.fillStyle='#4B0B0C'; c.beginPath(); c.arc(x,y,2.6,0,7); c.fill(); };
+  const trace=(pts,w=4)=>{ c.strokeStyle='#E4D8C2'; c.lineWidth=w; c.beginPath(); pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); };
+  const via=(x,y)=>{ c.fillStyle='#E4D8C2'; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); c.fillStyle='#4B0B0C'; c.beginPath(); c.arc(x,y,2.6,0,7); c.fill(); };
   // pads under headers and chip legs
-  c.fillStyle='#8FA6C6';
+  c.fillStyle='#E4D8C2';
   for(let i=0;i<14;i++){ const x=618+i*(514/13); c.fillRect(x-8,581,16,22); c.fillRect(x-8,712,16,22); }
   // silkscreen
   c.strokeStyle='#4B0B0C'; c.fillStyle='#4B0B0C'; c.lineWidth=3;
@@ -1423,13 +1423,13 @@ if(!window.THREE){ fallback(); } else { try {
   ['IOREF','RESET','3V3','5V','GND','GND','VIN'].forEach((t,i)=>vtext(t,540.75+(i+1)*41.5,852,'left'));
   ['A0','A1','A2','A3','A4','A5'].forEach((t,i)=>vtext(t,917.75+i*45.5,852,'left'));
   c.textAlign='center';
-  c.font='700 38px "Gelasio",Georgia,serif'; c.fillText('ON',1100,362);
+  
   c.textAlign='left';
   const fitText=(s,x,y,maxW)=>{ const w=c.measureText(s).width; if(w<=maxW){ c.fillText(s,x,y); return; } c.save(); c.translate(x,y); c.scale(maxW/w,1); c.fillText(s,0,0); c.restore(); };
   c.font='700 39px "Gelasio",Georgia,serif'; c.letterSpacing='4px'; fitText('MARIA OLANO ARRUNATEGUI',624,282,540); c.letterSpacing='0px';
   { const ftB=c.fillText; c.fillText=_ft; c.font='400 29px "Gelasio",Georgia,serif'; fitText('Computer Engineering',626,320,370); fitText('Hardware & Embedded Systems',626,352,370); c.fillText=ftB; }
   // mounting-hole copper rings
-  holes.forEach(([x,y])=>{ c.fillStyle='#8FA6C6'; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); });
+  holes.forEach(([x,y])=>{ c.fillStyle='#E4D8C2'; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); });
   delete c.fillText;
   }
   paintPCB();
